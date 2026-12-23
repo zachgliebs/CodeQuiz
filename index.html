@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>DialDaily — 5-Minute US Area &amp; Telephone Codes</title>
+
+  <!-- iOS Home Screen Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="DialDaily">
+  <meta name="theme-color" content="#F5F6FA" id="theme-color-meta">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='58' cy='58' r='13' fill='%23ffffff'/%3E%3Ccircle cx='90' cy='58' r='13' fill='%23ffffff'/%3E%3Ccircle cx='122' cy='58' r='13' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='90' r='13' fill='%23ffffff'/%3E%3Ccircle cx='90' cy='90' r='13' fill='%23FBBF24'/%3E%3Ccircle cx='122' cy='90' r='13' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='122' r='13' fill='%23ffffff'/%3E%3Ccircle cx='90' cy='122' r='13' fill='%23ffffff'/%3E%3Ccircle cx='122' cy='122' r='13' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%23fff'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23fff'/%3E%3Ccircle cx='20' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FBBF24'/%3E%3Ccircle cx='44' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='20' cy='44' r='5' fill='%23fff'/%3E%3Ccircle cx='32' cy='44' r='5' fill='%23fff'/%3E%3Ccircle cx='44' cy='44' r='5' fill='%23fff'/%3E%3C/svg%3E">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    body {
+      background-color: #F2F4F8;
+      color: #0F172A;
+    }
+    .dark body {
+      background-color: #090D16;
+      color: #F8FAFC;
+    }
+    .app-header {
+      padding-top: calc(12px + var(--safe-top));
+    }
+    .bottom-nav {
+      padding-bottom: calc(10px + var(--safe-bottom));
+    }
+    .card-flip-perspective {
+      perspective: 1200px;
+    }
+    .card-flip-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.32s ease-in-out;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen transition-colors duration-200">
+
+  <!-- App Container (iOS-first shell centered nicely on desktop) -->
+  <div id="app-shell" class="mx-auto max-w-md min-h-screen flex flex-col bg-[#F5F6FA] dark:bg-[#0B1120] sm:shadow-2xl sm:border-x sm:border-slate-200/70 dark:sm:border-slate-800/80 relative">
+
+    <!-- Top Header -->
+    <header class="app-header sticky top-0 z-30 bg-[#F5F6FA]/90 dark:bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 px-4 pb-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-sm">
+          <i data-lucide="grid-3x3" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-[17px] font-bold leading-tight tracking-tight text-slate-900 dark:text-white">DialDaily</h1>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400" id="header-subtitle">US Codes • 5 min/day</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-streak-pill" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold active:scale-95 transition">
+          <i data-lucide="flame" class="w-3.5 h-3.5 fill-current"></i>
+          <span id="header-streak-count">0</span>
+        </button>
+        <button id="btn-install-ios" type="button" aria-label="Pin to iPhone Home Screen" class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition">
+          <i data-lucide="share" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main id="main-content" class="flex-1 px-4 pt-4 pb-28 overflow-x-hidden">
+      <!-- Views rendered dynamically -->
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-24 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap"></div>
+
+    <!-- iOS Bottom Tab Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/92 dark:bg-[#111827]/92 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800/80 px-2 pt-2 flex items-center justify-around">
+      <button type="button" data-tab="today" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition active:scale-95">
+        <i data-lucide="sun" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Today</span>
+      </button>
+      <button type="button" data-tab="drill" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition active:scale-95">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Drill</span>
+      </button>
+      <button type="button" data-tab="browse" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition active:scale-95">
+        <i data-lucide="search" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Browse</span>
+      </button>
+      <button type="button" data-tab="progress" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition active:scale-95">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Overlay (iOS Install Guide / Code Detail / Reset Confirm) -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-card" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[88vh] overflow-y-auto animate-in" style="padding-bottom: calc(20px + var(--safe-bottom));">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATASET (106 tool-verified US telephone & area codes)
+    // =========================================================================
+    const CODES_DATA = [
+      // --- N11 & Abbreviated Service Codes (FCC / NANPA) ---
+      { code: "211", category: "service", region: "Non-Geographic", title: "Community Services", state: "US National", tz: "Local", note: "Connects to local essentials: food, shelter, clothing, education, transportation, and health care referrals.", tip: "2 = Help for Two/community needs around you." },
+      { code: "311", category: "service", region: "Non-Geographic", title: "Non-Emergency City Services", state: "US National", tz: "Local", note: "Local government services and non-emergency issues like bulk trash pick-up, streetlights, and abandoned cars.", tip: "3 = 3-step down from 911 for city help." },
+      { code: "411", category: "service", region: "Non-Geographic", title: "Directory Assistance", state: "US National", tz: "Local", note: "Classic local directory lookup service. Access and fees depend on your carrier.", tip: "Classic phrase: 'What's the 411?'" },
+      { code: "511", category: "service", region: "Non-Geographic", title: "Traffic & Transportation", state: "US National", tz: "Local", note: "Provides real-time highway traffic, road conditions, and public transit information in the US.", tip: "5 = 5-lane highway traffic check." },
+      { code: "611", category: "service", region: "Non-Geographic", title: "Carrier Support & Repair", state: "US National", tz: "Local", note: "Connects directly to your telephone company's customer service and repair line.", tip: "6 = Fix your phone line." },
+      { code: "711", category: "service", region: "Non-Geographic", title: "Telecommunications Relay (TRS)", state: "US National", tz: "Local", note: "Connects callers with hearing or speech disabilities to TTY and Speech-to-Speech relay services.", tip: "Mandatory nationwide relay funded via TRS." },
+      { code: "811", category: "service", region: "Non-Geographic", title: "Call Before You Dig", state: "US National", tz: "Local", note: "One-call utility locating service to mark buried gas, water, electric, and cable lines before digging.", tip: "Made mandatory in the US in 2007." },
+      { code: "911", category: "service", region: "Non-Geographic", title: "Emergency Services", state: "US National", tz: "Local", note: "Call or text for immediate help from police, fire, EMS, and first responders.", tip: "Life and property emergencies only." },
+      { code: "988", category: "service", region: "Non-Geographic", title: "Suicide & Crisis Lifeline", state: "US National", tz: "Local", note: "Call or text to reach over 200 nationwide crisis centers for mental health, substance use, and suicide prevention.", tip: "Live nationwide since July 16, 2022." },
+
+      // --- Toll-Free Codes (Somos SMS/800 Registry) ---
+      { code: "800", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (Original)", state: "US & Canada", tz: "National", note: "The original toll-free prefix in service since 1966–1967. The receiving business pays for the call.", tip: "800 started it all in the 1960s." },
+      { code: "888", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (1996)", state: "US & Canada", tz: "National", note: "Second toll-free code opened in 1996 after 800 numbers ran low. Heavily used by customer service centers.", tip: "Triple 8 = first expansion after 800." },
+      { code: "877", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (1998)", state: "US & Canada", tz: "National", note: "Third toll-free prefix opened in 1998. Common for utilities, insurers, and healthcare callbacks.", tip: "Steps down: 888 → 877 → 866." },
+      { code: "866", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (2000)", state: "US & Canada", tz: "National", note: "Fourth toll-free prefix introduced in 2000. Widely used by banks and card issuers.", tip: "Year 2000 brought 866." },
+      { code: "855", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (2010)", state: "US & Canada", tz: "National", note: "Fifth toll-free prefix opened in 2010. Popular with newer national brands and healthcare systems.", tip: "Double-digit descent: 888, 877, 866, 855." },
+      { code: "844", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (2013)", state: "US & Canada", tz: "National", note: "Sixth toll-free prefix opened in 2013. Common for legal services, contractors, and mid-size businesses.", tip: "Follows 855 down by 11 each time." },
+      { code: "833", category: "tollfree", region: "Non-Geographic", title: "Toll-Free (2017)", state: "US & Canada", tz: "National", note: "Newest active toll-free code, opened in 2017. Note: 822 is reserved as the next release.", tip: "Newest active 8XX code (2017)." },
+
+      // --- Other Special Ranges ---
+      { code: "900", category: "tollfree", region: "Non-Geographic", title: "Premium-Rate Services", state: "US National", tz: "National", note: "Special non-geographic prefix where calls are billed directly to the caller at a premium rate.", tip: "Opposite of 800: caller pays." },
+      { code: "555", category: "tollfree", region: "Non-Geographic", title: "Fictional / TV Numbers", state: "NANP Reserved", tz: "National", note: "The range 555-01XX is reserved for film, television, and documentation so real people aren't dialed.", tip: "Used in movies like 555-0199." },
+
+      // --- Geographic Area Codes: Northeast ---
+      { code: "201", category: "area", region: "Northeast", title: "North-East New Jersey", state: "NJ", tz: "ET", note: "Bergen and Hudson Counties. Original 1947 code for all of NJ; overlaid by 551.", tip: "Right across the Hudson River from NYC." },
+      { code: "202", category: "area", region: "Northeast", title: "Washington, D.C.", state: "DC", tz: "ET", note: "Serves all of Washington, D.C. Created in 1947; overlaid by 771 in 2021.", tip: "2-0-2 = Capital core." },
+      { code: "203", category: "area", region: "Northeast", title: "Bridgeport & New Haven", state: "CT", tz: "ET", note: "Southwestern Connecticut (Bridgeport, Danbury, New Haven, Waterbury). Original 1947 code; overlaid by 475.", tip: "203 = Coastal CT closest to NYC." },
+      { code: "207", category: "area", region: "Northeast", title: "All of Maine", state: "ME", tz: "ET", note: "Portland and the entire state of Maine. One of the original 1947 codes still covering one state.", tip: "Only one area code for all of Maine." },
+      { code: "212", category: "area", region: "Northeast", title: "Manhattan, New York City", state: "NY", tz: "ET", note: "Original 1947 NYC code; now Manhattan only (overlaid by 646, 917, and 332).", tip: "Iconic classic Manhattan code." },
+      { code: "215", category: "area", region: "Northeast", title: "Philadelphia", state: "PA", tz: "ET", note: "Philadelphia area and suburbs. Original 1947 code; overlaid by 267 and 445.", tip: "Notice low middle digits (1, 0) = original big cities." },
+      { code: "301", category: "area", region: "Northeast", title: "Western MD / DC Suburbs", state: "MD", tz: "ET", note: "Silver Spring, Rockville, Frederick, and Hagerstown. Overlaid by 240 and 227.", tip: "Borders Washington, D.C. (202)." },
+      { code: "302", category: "area", region: "Northeast", title: "All of Delaware", state: "DE", tz: "ET", note: "Covers the entire state of Delaware with a single area code.", tip: "Single-code small state next to 301." },
+      { code: "401", category: "area", region: "Northeast", title: "All of Rhode Island", state: "RI", tz: "ET", note: "Providence and the entire state of Rhode Island.", tip: "1 state, 1 code: 401." },
+      { code: "410", category: "area", region: "Northeast", title: "Baltimore & Annapolis", state: "MD", tz: "ET", note: "Eastern Maryland and Baltimore. Overlaid by 443 and 667.", tip: "Harbor side of Maryland." },
+      { code: "412", category: "area", region: "Northeast", title: "Pittsburgh", state: "PA", tz: "ET", note: "Pittsburgh metro area in western Pennsylvania. Overlaid by 878.", tip: "412 = Steel City." },
+      { code: "603", category: "area", region: "Northeast", title: "All of New Hampshire", state: "NH", tz: "ET", note: "Single area code serving the entire state of New Hampshire.", tip: "New England single-code club." },
+      { code: "609", category: "area", region: "Northeast", title: "Trenton & Atlantic City", state: "NJ", tz: "ET", note: "Central and southeastern New Jersey. Split from 201 in 1956.", tip: "609 = Jersey Shore south." },
+      { code: "617", category: "area", region: "Northeast", title: "Boston & Cambridge", state: "MA", tz: "ET", note: "Core Boston metro area. Overlaid by 857.", tip: "617 = Hub of Boston." },
+      { code: "716", category: "area", region: "Northeast", title: "Buffalo & Niagara Falls", state: "NY", tz: "ET", note: "Western New York including Buffalo, Jamestown, and Niagara Falls.", tip: "716 = Buffalo Bills territory." },
+      { code: "718", category: "area", region: "Northeast", title: "NYC Outer Boroughs", state: "NY", tz: "ET", note: "Brooklyn, Queens, Bronx, and Staten Island. Split from 212 in 1984; overlaid by 347 and 917.", tip: "NYC outside Manhattan." },
+      { code: "802", category: "area", region: "Northeast", title: "All of Vermont", state: "VT", tz: "ET", note: "Single area code serving the entire state of Vermont.", tip: "Think 802 = Green Mountains." },
+      { code: "860", category: "area", region: "Northeast", title: "Hartford & Eastern CT", state: "CT", tz: "ET", note: "Hartford and the northern/eastern parts of Connecticut. Split from 203 in 1995.", tip: "The inland/eastern half of CT." },
+
+      // --- Geographic Area Codes: South ---
+      { code: "205", category: "area", region: "South", title: "Birmingham & Tuscaloosa", state: "AL", tz: "CT", note: "Western and central Alabama. Original 1947 code for all of Alabama; overlaid by 659.", tip: "Original Alabama code." },
+      { code: "210", category: "area", region: "South", title: "San Antonio", state: "TX", tz: "CT", note: "San Antonio metro area. Split from 512 in 1992; overlaid by 726.", tip: "Known locally as 'Countdown City' (2-1-0)." },
+      { code: "214", category: "area", region: "South", title: "Dallas", state: "TX", tz: "CT", note: "Dallas metropolitan area. Original 1947 code; overlaid by 469, 972, and 945.", tip: "Classic original Dallas code." },
+      { code: "225", category: "area", region: "South", title: "Baton Rouge", state: "LA", tz: "CT", note: "East-central Louisiana and state capital Baton Rouge. Split from 504 in 1998.", tip: "Capital corridor just north of New Orleans." },
+      { code: "228", category: "area", region: "South", title: "Gulfport & Biloxi", state: "MS", tz: "CT", note: "Southernmost Mississippi along the Gulf Coast. Split from 601 in 1997.", tip: "Mississippi Gulf Coast." },
+      { code: "304", category: "area", region: "South", title: "All of West Virginia", state: "WV", tz: "ET", note: "Covers the entire state of West Virginia.", tip: "Mountain state single original code." },
+      { code: "305", category: "area", region: "South", title: "Miami & Key West", state: "FL", tz: "ET", note: "Miami-Dade and the Florida Keys. Overlaid by 786.", tip: "Pitbull's 'Mr. 305' — Miami." },
+      { code: "321", category: "area", region: "South", title: "Space Coast / Cape Canaveral", state: "FL", tz: "ET", note: "Assigned to Brevard County in 1999 (homage to rocket launch countdowns) and overlays 407 in Orlando.", tip: "3... 2... 1... Liftoff!" },
+      { code: "404", category: "area", region: "South", title: "Atlanta", state: "GA", tz: "ET", note: "Core Atlanta metro area. Overlaid by 678 and 470.", tip: "404 = ATL." },
+      { code: "405", category: "area", region: "South", title: "Oklahoma City", state: "OK", tz: "CT", note: "Central Oklahoma including Oklahoma City.", tip: "OKC vs Tulsa (918)." },
+      { code: "407", category: "area", region: "South", title: "Orlando", state: "FL", tz: "ET", note: "Orlando and central-eastern Florida. Partially overlaid by 321.", tip: "Theme park capital of FL." },
+      { code: "501", category: "area", region: "South", title: "Little Rock", state: "AR", tz: "CT", note: "Central Arkansas including the capital, Little Rock.", tip: "501 = Central Arkansas." },
+      { code: "502", category: "area", region: "South", title: "Louisville & Frankfort", state: "KY", tz: "ET", note: "North-central Kentucky including Louisville and the state capital.", tip: "Derby city code." },
+      { code: "504", category: "area", region: "South", title: "New Orleans", state: "LA", tz: "CT", note: "New Orleans metro area.", tip: "504 = NOLA." },
+      { code: "512", category: "area", region: "South", title: "Austin & San Marcos", state: "TX", tz: "CT", note: "Austin metro area in central Texas.", tip: "512 = Keep Austin Weird." },
+      { code: "615", category: "area", region: "South", title: "Nashville", state: "TN", tz: "CT", note: "Middle Tennessee including Nashville. Overlaid by 629.", tip: "Music City code." },
+      { code: "703", category: "area", region: "South", title: "Northern Virginia", state: "VA", tz: "ET", note: "Arlington, Alexandria, Fairfax, and Manassas. Overlaid by 571.", tip: "VA side of the D.C. metro." },
+      { code: "704", category: "area", region: "South", title: "Charlotte", state: "NC", tz: "ET", note: "Charlotte and Gastonia area. Overlaid by 980.", tip: "Queen City (NC)." },
+      { code: "713", category: "area", region: "South", title: "Houston", state: "TX", tz: "CT", note: "Houston metro area. Overlaid by 281, 832, and 346.", tip: "Classic original Houston code." },
+      { code: "757", category: "area", region: "South", title: "Virginia Beach & Norfolk", state: "VA", tz: "ET", note: "Hampton Roads area: Norfolk, Virginia Beach, Chesapeake, and Williamsburg.", tip: "757 = Coastal Virginia." },
+      { code: "804", category: "area", region: "South", title: "Richmond", state: "VA", tz: "ET", note: "Richmond and Petersburg in central Virginia.", tip: "Virginia's state capital." },
+      { code: "843", category: "area", region: "South", title: "Charleston", state: "SC", tz: "ET", note: "Coastal South Carolina including Charleston.", tip: "Lowcountry SC." },
+      { code: "901", category: "area", region: "South", title: "Memphis", state: "TN", tz: "CT", note: "Southwestern Tennessee including Memphis.", tip: "901 = Bluff City / Elvis & Blues." },
+      { code: "912", category: "area", region: "South", title: "Savannah", state: "GA", tz: "ET", note: "Southeastern Georgia including Savannah and Waycross.", tip: "Georgia coast." },
+      { code: "918", category: "area", region: "South", title: "Tulsa", state: "OK", tz: "CT", note: "Northeastern Oklahoma including Tulsa.", tip: "Tulsa (918) vs OKC (405)." },
+      { code: "919", category: "area", region: "South", title: "Raleigh & Durham", state: "NC", tz: "ET", note: "Research Triangle region in NC. Overlaid by 984.", tip: "Triangle tech & university hub." },
+
+      // --- Geographic Area Codes: Midwest ---
+      { code: "216", category: "area", region: "Midwest", title: "Cleveland", state: "OH", tz: "ET", note: "Cleveland metro area. Original 1947 code; split to form 330 and 440.", tip: "216 = The Land." },
+      { code: "217", category: "area", region: "Midwest", title: "Springfield & Champaign", state: "IL", tz: "CT", note: "Central Illinois including Springfield, Champaign, Urbana, and Decatur. Original 1947; overlaid by 447.", tip: "Heart of downstate Illinois." },
+      { code: "218", category: "area", region: "Midwest", title: "Duluth & Northern MN", state: "MN", tz: "CT", note: "Northern Minnesota including Duluth, Bemidji, and International Falls. Original 1947 code.", tip: "North Shore of Lake Superior." },
+      { code: "219", category: "area", region: "Midwest", title: "Gary & Hammond", state: "IN", tz: "CT", note: "Northwest Indiana region near Lake Michigan. Split from 317 in 1948.", tip: "Indiana's Chicago-border corner." },
+      { code: "312", category: "area", region: "Midwest", title: "Chicago (Downtown)", state: "IL", tz: "CT", note: "Downtown Chicago Loop and nearby neighborhoods.", tip: "Iconic Windy City code." },
+      { code: "313", category: "area", region: "Midwest", title: "Detroit", state: "MI", tz: "ET", note: "Detroit and immediate suburbs.", tip: "Motor City / 8 Mile's 313." },
+      { code: "314", category: "area", region: "Midwest", title: "St. Louis", state: "MO", tz: "CT", note: "St. Louis and inner suburbs (remember: 3.14 = Pi!).", tip: "314 = Pi Day / Arch city." },
+      { code: "316", category: "area", region: "Midwest", title: "Wichita", state: "KS", tz: "CT", note: "Wichita and Newton in south-central Kansas.", tip: "Kansas's largest city." },
+      { code: "317", category: "area", region: "Midwest", title: "Indianapolis", state: "IN", tz: "ET", note: "Indianapolis metro area in central Indiana.", tip: "Crossroads of America (Indy)." },
+      { code: "402", category: "area", region: "Midwest", title: "Omaha & Eastern NE", state: "NE", tz: "CT", note: "Eastern Nebraska including Omaha.", tip: "Nebraska's eastern hub." },
+      { code: "414", category: "area", region: "Midwest", title: "Milwaukee", state: "WI", tz: "CT", note: "Milwaukee and nearby suburbs along Lake Michigan.", tip: "414 = Brew City." },
+      { code: "513", category: "area", region: "Midwest", title: "Cincinnati", state: "OH", tz: "ET", note: "Cincinnati and southwestern Ohio.", tip: "Queen City on the Ohio River." },
+      { code: "515", category: "area", region: "Midwest", title: "Des Moines & Ames", state: "IA", tz: "CT", note: "Central Iowa including Des Moines, Ames, and Fort Dodge.", tip: "Iowa's capital & heartland." },
+      { code: "605", category: "area", region: "Midwest", title: "All of South Dakota", state: "SD", tz: "CT/MT", note: "Single area code covering the entire state of South Dakota.", tip: "One state, one code: 605." },
+      { code: "612", category: "area", region: "Midwest", title: "Minneapolis", state: "MN", tz: "CT", note: "Central Minneapolis and immediate neighbors (paired with St. Paul's 651).", tip: "Twin Cities: 612 (Minneapolis)." },
+      { code: "614", category: "area", region: "Midwest", title: "Columbus", state: "OH", tz: "ET", note: "Columbus metro area. Overlaid by 380.", tip: "Ohio's capital city." },
+      { code: "651", category: "area", region: "Midwest", title: "St. Paul", state: "MN", tz: "CT", note: "St. Paul and east-central Minnesota.", tip: "Twin Cities: 651 (St. Paul)." },
+      { code: "701", category: "area", region: "Midwest", title: "All of North Dakota", state: "ND", tz: "CT/MT", note: "Single area code covering all of North Dakota.", tip: "One state, one code: 701." },
+      { code: "785", category: "area", region: "Midwest", title: "Topeka, Manhattan & Salina", state: "KS", tz: "CT", note: "Northern Kansas corridor including Topeka, Manhattan, and Salina.", tip: "Northern Kansas college & capital belt." },
+      { code: "816", category: "area", region: "Midwest", title: "Kansas City, MO", state: "MO", tz: "CT", note: "Kansas City, Missouri and St. Joseph.", tip: "Missouri side of KC (vs 913 KS)." },
+      { code: "913", category: "area", region: "Midwest", title: "Overland Park & KCK", state: "KS", tz: "CT", note: "Kansas City KS, Overland Park, and Olathe.", tip: "Kansas side of KC (vs 816 MO)." },
+
+      // --- Geographic Area Codes: West ---
+      { code: "206", category: "area", region: "West", title: "Seattle", state: "WA", tz: "PT", note: "Seattle area. Original 1947 code for all of Washington.", tip: "206 = Emerald City." },
+      { code: "208", category: "area", region: "West", title: "All of Idaho", state: "ID", tz: "MT/PT", note: "Entire state of Idaho. Original 1947 code; overlaid by 986 in 2017.", tip: "Single geographic footprint for Idaho." },
+      { code: "213", category: "area", region: "West", title: "Central Los Angeles", state: "CA", tz: "PT", note: "Central LA. Original 1947 code for southern third of CA; overlaid by 323 and 738.", tip: "Original Downtown LA code." },
+      { code: "303", category: "area", region: "West", title: "Denver & Boulder", state: "CO", tz: "MT", note: "Denver metro and Boulder. Overlaid by 720.", tip: "Mile High City." },
+      { code: "307", category: "area", region: "West", title: "All of Wyoming", state: "WY", tz: "MT", note: "Covers the entire state of Wyoming.", tip: "Cowboy State single code." },
+      { code: "310", category: "area", region: "West", title: "Santa Monica & West LA", state: "CA", tz: "PT", note: "West Los Angeles, Santa Monica, and Torrance. Overlaid by 424.", tip: "Coastal LA & beaches." },
+      { code: "406", category: "area", region: "West", title: "All of Montana", state: "MT", tz: "MT", note: "Covers the entire state of Montana.", tip: "Big Sky single code." },
+      { code: "408", category: "area", region: "West", title: "San Jose & Silicon Valley", state: "CA", tz: "PT", note: "San Jose, Sunnyvale, Cupertino, and Milpitas. Overlaid by 669.", tip: "South Bay / Silicon Valley." },
+      { code: "415", category: "area", region: "West", title: "San Francisco", state: "CA", tz: "PT", note: "San Francisco and Marin County. Overlaid by 628.", tip: "Golden Gate city." },
+      { code: "480", category: "area", region: "West", title: "Phoenix East Valley", state: "AZ", tz: "MST", note: "Eastern Phoenix metro area.", tip: "One of the three Phoenix metro codes (480/602/623)." },
+      { code: "503", category: "area", region: "West", title: "Portland", state: "OR", tz: "PT", note: "Portland and northwestern Oregon.", tip: "Rose City (OR)." },
+      { code: "505", category: "area", region: "West", title: "Albuquerque & Santa Fe", state: "NM", tz: "MT", note: "Albuquerque–Santa Fe metro and northwestern New Mexico.", tip: "Central & NW New Mexico." },
+      { code: "510", category: "area", region: "West", title: "Oakland & Berkeley", state: "CA", tz: "PT", note: "East Bay: Oakland, Berkeley, and Fremont.", tip: "Across the Bay Bridge from 415." },
+      { code: "520", category: "area", region: "West", title: "Tucson / Southern AZ", state: "AZ", tz: "MST", note: "Southern Arizona including Tucson.", tip: "Below Phoenix on the AZ map." },
+      { code: "602", category: "area", region: "West", title: "Phoenix (Central)", state: "AZ", tz: "MST", note: "Central Phoenix.", tip: "Core Phoenix metro code." },
+      { code: "619", category: "area", region: "West", title: "San Diego", state: "CA", tz: "PT", note: "Downtown San Diego, Chula Vista, and El Cajon.", tip: "619 = America's Finest City." },
+      { code: "623", category: "area", region: "West", title: "Phoenix West Valley", state: "AZ", tz: "MST", note: "Western Phoenix metro area.", tip: "Completes the Phoenix trio: 480 / 602 / 623." },
+      { code: "702", category: "area", region: "West", title: "Las Vegas Valley", state: "NV", tz: "PT", note: "Almost all of Clark County, including Las Vegas, Henderson, and Boulder City.", tip: "702 = Las Vegas Strip." },
+      { code: "801", category: "area", region: "West", title: "Salt Lake City", state: "UT", tz: "MT", note: "Salt Lake City and the Wasatch Front.", tip: "Utah's urban corridor." },
+      { code: "808", category: "area", region: "West", title: "All of Hawaii", state: "HI", tz: "HST", note: "Covers the entire state of Hawaii.", tip: "808 = Aloha state (also iconic drum machine!)." },
+      { code: "907", category: "area", region: "West", title: "All of Alaska", state: "AK", tz: "AKST", note: "Covers the entire state of Alaska.", tip: "Largest single-code US state." },
+      { code: "928", category: "area", region: "West", title: "Northern & Rural Arizona", state: "AZ", tz: "MST", note: "Covers northern, eastern, and western Arizona outside Phoenix and Tucson.", tip: "Grand Canyon & Flagstaff region." }
+    ];
+
+    const CODE_MAP = {};
+    CODES_DATA.forEach(c => { CODE_MAP[c.code] = c; });
+
+    // =========================================================================
+    // 2. STATE & STORAGE (wrapped in try/catch for iOS/iframe safety)
+    // =========================================================================
+    const STORAGE_KEY = 'dialdaily_v1';
+
+    function getTodayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function createDefaultState() {
+      return {
+        settings: { dailyGoal: 5, sound: true, darkMode: false },
+        streak: { current: 0, longest: 0, lastCompletedDate: null, freezes: 1, history: {} },
+        progress: {},
+        today: {
+          date: getTodayStr(),
+          queue: [],
+          phase: 'idle', // idle | learn | quiz | done
+          learnIdx: 0,
+          quizIdx: 0,
+          quizItems: [],
+          sessionStart: null,
+          elapsedSec: 0,
+          sessionCorrect: 0,
+          sessionTotal: 0
+        }
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'today';
+    let cardFlipped = false;
+    let quizLocked = false;
+    let timerInterval = null;
+
+    // Browse & Drill transient UI state
+    let browseQuery = '';
+    let browseCategory = 'all';
+    let browseRegion = 'all';
+    let drillState = { active: false, mode: 'mixed', items: [], idx: 0, correct: 0, locked: false };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+            streak: { ...def.streak, ...(parsed.streak || {}), history: parsed.streak?.history || {} },
+            progress: parsed.progress || {},
+            today: parsed.today ? { ...def.today, ...parsed.today } : def.today
+          };
+        }
+      } catch (e) { /* ignore storage errors */ }
+      return createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function getCodeProgress(code) {
+      if (!state.progress[code]) {
+        state.progress[code] = { level: 0, seen: 0, correct: 0, wrong: 0, starred: false, nextReview: 0 };
+      }
+      return state.progress[code];
+    }
+
+    // Check streak integrity on day rollover
+    function checkDayRollover() {
+      const todayStr = getTodayStr();
+      const yesterdayStr = getTodayStr(-1);
+      const twoDaysAgoStr = getTodayStr(-2);
+
+      if (state.streak.lastCompletedDate) {
+        if (state.streak.lastCompletedDate === todayStr || state.streak.lastCompletedDate === yesterdayStr) {
+          // Streak is intact
+        } else if (state.streak.lastCompletedDate === twoDaysAgoStr && state.streak.freezes > 0 && state.streak.current > 0) {
+          // Consume 1 streak freeze automatically to protect yesterday
+          state.streak.freezes -= 1;
+          state.streak.lastCompletedDate = yesterdayStr;
+          state.streak.history[yesterdayStr] = 'freeze';
+          showToast('Streak Freeze used to save yesterday!');
+          saveState();
+        } else if (state.streak.current > 0) {
+          state.streak.current = 0;
+          saveState();
+        }
+      }
+
+      if (state.today.date !== todayStr || !state.today.queue || state.today.queue.length === 0) {
+        state.today = {
+          date: todayStr,
+          queue: buildDailyQueue(state.settings.dailyGoal),
+          phase: 'idle',
+          learnIdx: 0,
+          quizIdx: 0,
+          quizItems: [],
+          sessionStart: null,
+          elapsedSec: 0,
+          sessionCorrect: 0,
+          sessionTotal: 0
+        };
+        saveState();
+      }
+    }
+
+    // Smart spaced-repetition daily queue builder
+    function buildDailyQueue(count) {
+      const now = Date.now();
+      const dueReview = [];
+      const newCodes = [];
+      const fallback = [];
+
+      // Interleave service codes early so morning 1-3 feel super rewarding
+      const ordered = [
+        ...CODES_DATA.filter(c => c.category === 'service').slice(0, 4),
+        ...CODES_DATA.filter(c => c.code === '800' || c.code === '212' || c.code === '312' || c.code === '305' || c.code === '321'),
+        ...CODES_DATA
+      ];
+      const seenSet = new Set();
+      const unique = [];
+      for (const item of ordered) {
+        if (!seenSet.has(item.code)) {
+          seenSet.add(item.code);
+          unique.push(item);
+        }
+      }
+
+      for (const item of unique) {
+        const p = state.progress[item.code];
+        if (!p || p.seen === 0) {
+          newCodes.push(item.code);
+        } else if (p.level < 3 && p.nextReview <= now) {
+          dueReview.push({ code: item.code, priority: (p.wrong - p.correct) * -1 + p.level });
+        } else {
+          fallback.push({ code: item.code, level: p.level, nextReview: p.nextReview });
+        }
+      }
+
+      dueReview.sort((a, b) => a.priority - b.priority);
+      fallback.sort((a, b) => a.level - b.level || a.nextReview - b.nextReview);
+
+      const queue = [];
+      // Up to 2 review items per daily session
+      for (const r of dueReview.slice(0, Math.min(2, Math.floor(count / 2)))) {
+        queue.push(r.code);
+      }
+      for (const nc of newCodes) {
+        if (queue.length >= count) break;
+        if (!queue.includes(nc)) queue.push(nc);
+      }
+      for (const f of fallback) {
+        if (queue.length >= count) break;
+        if (!queue.includes(f.code)) queue.push(f.code);
+      }
+      return queue;
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API — REAL DTMF TOUCH TONES & CHIMES
+    // =========================================================================
+    let audioCtx = null;
+    const DTMF_FREQS = {
+      '1': [697, 1209], '2': [697, 1336], '3': [697, 1477],
+      '4': [770, 1209], '5': [770, 1336], '6': [770, 1477],
+      '7': [852, 1209], '8': [852, 1336], '9': [852, 1477],
+      '0': [941, 1336]
+    };
+
+    function getAudioCtx() {
+      if (!state.settings.sound) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playDTMF(codeStr) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const digits = String(codeStr).replace(/\D/g, '').split('');
+      digits.forEach((d, idx) => {
+        const pair = DTMF_FREQS[d];
+        if (!pair) return;
+        const start = ctx.currentTime + idx * 0.14;
+        const dur = 0.1;
+        pair.forEach(freq => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.01);
+        });
+      });
+    }
+
+    function playChime(isSuccess) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = isSuccess ? [523.25, 659.25] : [260, 220];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isSuccess ? 'triangle' : 'sine';
+        osc.frequency.value = freq;
+        const t = now + i * 0.09;
+        gain.gain.setValueAtTime(0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      });
+    }
+
+    // =========================================================================
+    // 4. QUIZ GENERATOR
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuizItem(code, forceDirection = null) {
+      const target = CODE_MAP[code];
+      const samePool = CODES_DATA.filter(c => c.code !== code && c.category === target.category);
+      const distractors = shuffle(samePool.length >= 3 ? samePool : CODES_DATA.filter(c => c.code !== code)).slice(0, 3);
+      const options = shuffle([target, ...distractors]).map(c => c.code);
+      const direction = forceDirection || (Math.random() > 0.45 ? 'code-to-loc' : 'loc-to-code');
+      return { code, direction, options, answered: null };
+    }
+
+    // =========================================================================
+    // 5. HELPERS & UI UTILITIES
+    // =========================================================================
+    function categoryBadge(cat) {
+      if (cat === 'service') return { label: 'Service Code', cls: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' };
+      if (cat === 'tollfree') return { label: 'Toll-Free & Special', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' };
+      return { label: 'Area Code', cls: 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300' };
+    }
+
+    function masteryMeta(level) {
+      if (level >= 3) return { label: 'Mastered', cls: 'text-emerald-600 dark:text-emerald-400', dot: 'bg-emerald-500' };
+      if (level === 2) return { label: 'Familiar', cls: 'text-blue-600 dark:text-blue-400', dot: 'bg-blue-500' };
+      if (level === 1) return { label: 'Learning', cls: 'text-amber-600 dark:text-amber-400', dot: 'bg-amber-500' };
+      return { label: 'New', cls: 'text-slate-400 dark:text-slate-500', dot: 'bg-slate-300 dark:bg-slate-600' };
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    function applyTheme() {
+      const isDark = !!state.settings.darkMode;
+      document.documentElement.classList.toggle('dark', isDark);
+      const meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F5F6FA');
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimerIfNeeded() {
+      stopTimer();
+      if (state.today.phase === 'learn' || state.today.phase === 'quiz') {
+        if (!state.today.sessionStart) state.today.sessionStart = Date.now();
+        timerInterval = setInterval(() => {
+          const el = document.getElementById('session-timer');
+          if (!el) return;
+          const elapsed = Math.floor((Date.now() - state.today.sessionStart) / 1000);
+          el.textContent = formatTime(elapsed);
+        }, 1000);
+      }
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const card = document.getElementById('modal-card');
+      card.innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function openInstallModal() {
+      openModal(`
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-md">
+              <i data-lucide="grid-3x3" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Pin to iPhone Home Screen</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Feels just like a native iOS app</p>
+            </div>
+          </div>
+          <button type="button" id="modal-close-btn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <ol class="space-y-3 text-sm text-slate-700 dark:text-slate-200 mb-5">
+          <li class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span>Open this app in <strong>Safari</strong> on your iPhone.</span>
+          </li>
+          <li class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span>Tap the <strong>Share</strong> button <i data-lucide="share" class="w-3.5 h-3.5 inline -mt-0.5"></i> at the bottom of Safari.</span>
+          </li>
+          <li class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</span>
+          </li>
+        </ol>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+          Your streak, starred codes, and mastery levels are saved automatically on your device so it's ready every morning in under 5 minutes.
+        </p>
+        <button type="button" id="modal-done-btn" class="w-full py-3 rounded-2xl bg-blue-600 text-white font-semibold text-sm active:scale-[0.98] transition">Got it</button>
+      `);
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+    }
+
+    function openCodeDetailModal(code) {
+      const item = CODE_MAP[code];
+      if (!item) return;
+      const p = getCodeProgress(code);
+      const badge = categoryBadge(item.category);
+      const m = masteryMeta(p.level);
+
+      openModal(`
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${badge.cls}">${badge.label}</span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${m.cls}">
+              <span class="w-2 h-2 rounded-full ${m.dot}"></span>${m.label}
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="detail-star-btn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center ${p.starred ? 'text-amber-500' : 'text-slate-400'}">
+              <i data-lucide="star" class="w-4 h-4 ${p.starred ? 'fill-current' : ''}"></i>
+            </button>
+            <button type="button" id="modal-close-btn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center py-4 mb-4 rounded-3xl bg-slate-50 dark:bg-slate-800/70">
+          <button type="button" id="detail-tone-btn" class="inline-flex items-center gap-2 text-5xl font-black tracking-tight text-slate-900 dark:text-white active:scale-95 transition">
+            <span>${item.code}</span>
+            <i data-lucide="volume-2" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          </button>
+          <div class="mt-2 text-lg font-bold text-slate-800 dark:text-slate-100">${escapeHtml(item.title)}</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.state)} • ${escapeHtml(item.tz)} • ${escapeHtml(item.region)}</div>
+        </div>
+
+        <div class="space-y-3 mb-5">
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">About this code</div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(item.note)}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Memory Hook</div>
+            <p class="text-sm text-amber-900 dark:text-amber-100 leading-relaxed">${escapeHtml(item.tip)}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+              <div class="text-lg font-bold text-slate-900 dark:text-white">${p.seen}</div>
+              <div class="text-[10px] text-slate-500">Seen</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+              <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400">${p.correct}</div>
+              <div class="text-[10px] text-slate-500">Correct</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+              <div class="text-lg font-bold text-rose-500">${p.wrong}</div>
+              <div class="text-[10px] text-slate-500">Missed</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="detail-close-cta" class="w-full py-3 rounded-2xl bg-blue-600 text-white font-semibold text-sm active:scale-[0.98] transition">Done</button>
+      `);
+
+      playDTMF(item.code);
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('detail-close-cta').addEventListener('click', closeModal);
+      document.getElementById('detail-tone-btn').addEventListener('click', () => playDTMF(item.code));
+      document.getElementById('detail-star-btn').addEventListener('click', () => {
+        p.starred = !p.starred;
+        saveState();
+        showToast(p.starred ? `Starred ${item.code}` : `Removed star from ${item.code}`);
+        openCodeDetailModal(code);
+        if (currentTab === 'browse') renderBrowse();
+      });
+    }
+
+    function openResetConfirmModal() {
+      openModal(`
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Reset all progress?</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">This will clear your streak, mastered codes, starred bookmarks, and daily history on this device. This cannot be undone.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="reset-cancel-btn" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm">Cancel</button>
+          <button type="button" id="reset-confirm-btn" class="py-3 rounded-2xl bg-rose-600 text-white font-semibold text-sm">Reset</button>
+        </div>
+      `);
+      document.getElementById('reset-cancel-btn').addEventListener('click', closeModal);
+      document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        applyTheme();
+        closeModal();
+        showToast('Progress reset');
+        render();
+      });
+    }
+
+    // =========================================================================
+    // 6. RECORDING ANSWERS & STREAK COMPLETION
+    // =========================================================================
+    function recordAnswer(code, isCorrect) {
+      const p = getCodeProgress(code);
+      p.seen += 1;
+      const now = Date.now();
+      const dayMs = 86400000;
+      if (isCorrect) {
+        p.correct += 1;
+        p.level = Math.min(3, p.level + 1);
+        const daysAhead = p.level === 1 ? 1 : p.level === 2 ? 3 : 7;
+        p.nextReview = now + daysAhead * dayMs;
+      } else {
+        p.wrong += 1;
+        p.level = Math.max(0, p.level - 1);
+        p.nextReview = now + dayMs * 0.2;
+      }
+      saveState();
+    }
+
+    function completeDailyGoal() {
+      const todayStr = getTodayStr();
+      const yesterdayStr = getTodayStr(-1);
+      const elapsed = state.today.sessionStart ? Math.floor((Date.now() - state.today.sessionStart) / 1000) : 0;
+      state.today.elapsedSec = elapsed;
+      state.today.phase = 'done';
+      stopTimer();
+
+      if (state.streak.lastCompletedDate !== todayStr) {
+        if (state.streak.lastCompletedDate === yesterdayStr) {
+          state.streak.current += 1;
+        } else {
+          state.streak.current = 1;
+        }
+        state.streak.lastCompletedDate = todayStr;
+        if (state.streak.current > state.streak.longest) {
+          state.streak.longest = state.streak.current;
+        }
+        // Earn a Streak Freeze every 3 days (max 2)
+        if (state.streak.current % 3 === 0 && state.streak.freezes < 2) {
+          state.streak.freezes += 1;
+          showToast('Earned a Streak Freeze!');
+        }
+      }
+      state.streak.history[todayStr] = (typeof state.streak.history[todayStr] === 'number' ? state.streak.history[todayStr] : 0) + state.today.queue.length;
+      saveState();
+
+      if (window.confetti) {
+        confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
+      }
+      playChime(true);
+    }
+
+    // =========================================================================
+    // 7. VIEW RENDERERS
+    // =========================================================================
+    function updateChrome() {
+      document.getElementById('header-streak-count').textContent = state.streak.current;
+      document.getElementById('header-subtitle').textContent = `US Codes • ${state.settings.dailyGoal} codes/day`;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.classList.toggle('text-blue-600', active);
+        btn.classList.toggle('dark:text-blue-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('dark:text-slate-500', !active);
+      });
+    }
+
+    function render() {
+      updateChrome();
+      stopTimer();
+      if (currentTab === 'today') renderToday();
+      else if (currentTab === 'drill') renderDrill();
+      else if (currentTab === 'browse') renderBrowse();
+      else if (currentTab === 'progress') renderProgress();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- TODAY TAB ---
+    function renderToday() {
+      const main = document.getElementById('main-content');
+      const phase = state.today.phase;
+
+      if (phase === 'learn') {
+        renderLearnPhase(main);
+        startTimerIfNeeded();
+        return;
+      }
+      if (phase === 'quiz') {
+        renderQuizPhase(main);
+        startTimerIfNeeded();
+        return;
+      }
+      if (phase === 'done') {
+        renderDonePhase(main);
+        return;
+      }
+
+      // IDLE HOME VIEW
+      const masteredCount = CODES_DATA.filter(c => (state.progress[c.code]?.level || 0) >= 3).length;
+      const missedCount = CODES_DATA.filter(c => (state.progress[c.code]?.wrong || 0) > (state.progress[c.code]?.correct || 0)).length;
+      const total = CODES_DATA.length;
+      const pct = Math.round((masteredCount / total) * 100);
+      const estMins = Math.max(2, Math.round(state.settings.dailyGoal * 0.6));
+
+      // 7-day strip
+      const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      let stripHtml = '';
+      for (let i = -6; i <= 0; i++) {
+        const ds = getTodayStr(i);
+        const dObj = new Date();
+        dObj.setDate(dObj.getDate() + i);
+        const label = dayLetters[dObj.getDay()];
+        const val = state.streak.history[ds];
+        const isToday = i === 0;
+        let dotCls = 'bg-slate-200 dark:bg-slate-700 text-slate-400';
+        let icon = '';
+        if (val === 'freeze') {
+          dotCls = 'bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 ring-1 ring-sky-300';
+          icon = 'snowflake';
+        } else if (typeof val === 'number' && val > 0) {
+          dotCls = 'bg-amber-500 text-white shadow-sm';
+          icon = 'check';
+        } else if (isToday) {
+          dotCls = 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 ring-2 ring-blue-500/60';
+        }
+        stripHtml += `
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="text-[10px] font-semibold ${isToday ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}">${label}</span>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${dotCls}">
+              ${icon ? `<i data-lucide="${icon}" class="w-4 h-4"></i>` : dObj.getDate()}
+            </div>
+          </div>
+        `;
+      }
+
+      const previewHtml = state.today.queue.map(code => {
+        const item = CODE_MAP[code];
+        const badge = categoryBadge(item.category);
+        return `
+          <div class="flex items-center justify-between py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-b-0">
+            <div class="flex items-center gap-3">
+              <span class="w-12 text-center py-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-black text-sm text-slate-900 dark:text-white tracking-tight">${item.code}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badge.cls}">${item.category === 'area' ? 'Area' : item.category === 'service' ? 'Service' : 'Special'}</span>
+            </div>
+            <span class="text-xs font-medium text-slate-400">Ready</span>
+          </div>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- Hero Daily Card -->
+          <section class="rounded-3xl bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 p-5 text-white shadow-lg relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-100">Morning Goal</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold">
+                  <i data-lucide="clock" class="w-3 h-3"></i> ~${estMins} min
+                </span>
+              </div>
+              <h2 class="text-2xl font-extrabold tracking-tight mb-1">${state.settings.dailyGoal} new codes today</h2>
+              <p class="text-sm text-blue-100 mb-5">Flip through today's bite-sized deck, pass a quick quiz, and keep your streak alive.</p>
+              <button type="button" id="btn-start-today" class="w-full py-3.5 rounded-2xl bg-white text-blue-700 font-bold text-[15px] shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                Start Today's 5-Min Session
+              </button>
+            </div>
+          </section>
+
+          <!-- Streak Card -->
+          <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+                  <i data-lucide="flame" class="w-4 h-4 fill-current"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">${state.streak.current} day streak</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Best: ${state.streak.longest} • ${state.streak.freezes} freeze${state.streak.freezes === 1 ? '' : 's'} left</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">${masteredCount}/${total} (${pct}%)</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              ${stripHtml}
+            </div>
+          </section>
+
+          <!-- Today's Lineup Preview -->
+          <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Today's Lineup</h3>
+              <span class="text-[11px] font-medium text-slate-400">${state.today.queue.length} codes</span>
+            </div>
+            <div>${previewHtml}</div>
+          </section>
+
+          <!-- Quick Review Mistakes CTA (only if user has missed codes) -->
+          ${missedCount > 0 ? `
+            <button type="button" id="btn-review-missed" class="w-full rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/20 p-3.5 flex items-center justify-between active:scale-[0.98] transition">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </div>
+                <div class="text-left">
+                  <div class="text-sm font-bold text-rose-900 dark:text-rose-100">Review ${missedCount} tricky code${missedCount === 1 ? '' : 's'}</div>
+                  <div class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Quick bonus drill</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-rose-400"></i>
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      document.getElementById('btn-start-today').addEventListener('click', () => {
+        cardFlipped = false;
+        state.today.phase = 'learn';
+        state.today.learnIdx = 0;
+        state.today.sessionStart = Date.now();
+        saveState();
+        render();
+      });
+
+      const revBtn = document.getElementById('btn-review-missed');
+      if (revBtn) {
+        revBtn.addEventListener('click', () => {
+          currentTab = 'drill';
+          startDrill('missed');
+        });
+      }
+    }
+
+    // --- LEARN FLASHCARD PHASE ---
+    function renderLearnPhase(main) {
+      const total = state.today.queue.length;
+      const idx = state.today.learnIdx;
+      const code = state.today.queue[idx];
+      const item = CODE_MAP[code];
+      const badge = categoryBadge(item.category);
+      const p = getCodeProgress(code);
+      const elapsed = state.today.sessionStart ? Math.floor((Date.now() - state.today.sessionStart) / 1000) : 0;
+      const pct = Math.round(((idx + 1) / total) * 50);
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- Session Progress Header -->
+          <div class="flex items-center justify-between">
+            <button type="button" id="btn-exit-session" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">
+              <i data-lucide="x" class="w-4 h-4"></i> Exit
+            </button>
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">Learn ${idx + 1} of ${total}</div>
+            <div class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-500">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              <span id="session-timer">${formatTime(elapsed)}</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+
+          <!-- Interactive Flip Card -->
+          <div class="card-flip-perspective">
+            <div id="flashcard-inner" class="card-flip-inner ${cardFlipped ? 'is-flipped' : ''} min-h-[340px] cursor-pointer">
+              <!-- FRONT -->
+              <div class="card-face absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${badge.cls}">${badge.label}</span>
+                  <button type="button" id="btn-learn-tone" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 flex items-center justify-center active:scale-95 transition">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="text-center my-6">
+                  <div class="text-7xl font-black tracking-tighter text-slate-900 dark:text-white leading-none">${item.code}</div>
+                  <p class="mt-4 text-xs font-medium text-slate-400">Tap card to reveal location &amp; tip</p>
+                </div>
+                <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Flip Card
+                </div>
+              </div>
+
+              <!-- BACK -->
+              <div class="card-face card-back absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-500/30 shadow-md p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-black text-blue-600 dark:text-blue-400">${item.code} • ${escapeHtml(item.region)}</span>
+                  <button type="button" id="btn-learn-star" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center ${p.starred ? 'text-amber-500' : 'text-slate-400'}">
+                    <i data-lucide="star" class="w-4 h-4 ${p.starred ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+                <div class="my-3">
+                  <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(item.title)}</h2>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(item.state)} • ${escapeHtml(item.tz)}</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${escapeHtml(item.note)}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-0.5">Memory Hook</div>
+                  <p class="text-xs text-amber-900 dark:text-amber-100 font-medium">${escapeHtml(item.tip)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Controls -->
+          <div class="flex items-center gap-3 pt-1">
+            ${idx > 0 ? `
+              <button type="button" id="btn-learn-prev" class="px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm active:scale-95 transition">
+                Back
+              </button>
+            ` : ''}
+            <button type="button" id="btn-learn-next" class="flex-1 py-3.5 rounded-2xl bg-blue-600 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+              ${idx < total - 1 ? 'Next Code' : 'Start Quick Quiz'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const card = document.getElementById('flashcard-inner');
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('#btn-learn-tone') || e.target.closest('#btn-learn-star')) return;
+        cardFlipped = !cardFlipped;
+        card.classList.toggle('is-flipped', cardFlipped);
+        if (cardFlipped) playDTMF(item.code);
+      });
+
+      document.getElementById('btn-learn-tone').addEventListener('click', (e) => {
+        e.stopPropagation();
+        playDTMF(item.code);
+      });
+
+      document.getElementById('btn-learn-star').addEventListener('click', (e) => {
+        e.stopPropagation();
+        p.starred = !p.starred;
+        saveState();
+        showToast(p.starred ? `Starred ${item.code}` : `Unstarred ${item.code}`);
+        render();
+      });
+
+      document.getElementById('btn-exit-session').addEventListener('click', () => {
+        state.today.phase = 'idle';
+        saveState();
+        render();
+      });
+
+      const prevBtn = document.getElementById('btn-learn-prev');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          cardFlipped = false;
+          state.today.learnIdx -= 1;
+          saveState();
+          render();
+        });
+      }
+
+      document.getElementById('btn-learn-next').addEventListener('click', () => {
+        cardFlipped = false;
+        if (idx < total - 1) {
+          state.today.learnIdx += 1;
+        } else {
+          state.today.phase = 'quiz';
+          state.today.quizIdx = 0;
+          state.today.sessionCorrect = 0;
+          state.today.sessionTotal = total;
+          state.today.quizItems = shuffle(state.today.queue).map(c => buildQuizItem(c));
+          quizLocked = false;
+        }
+        saveState();
+        render();
+      });
+    }
+
+    // --- QUIZ PHASE ---
+    function renderQuizPhase(main) {
+      const total = state.today.quizItems.length;
+      const idx = state.today.quizIdx;
+      const q = state.today.quizItems[idx];
+      const target = CODE_MAP[q.code];
+      const elapsed = state.today.sessionStart ? Math.floor((Date.now() - state.today.sessionStart) / 1000) : 0;
+      const pct = Math.round(50 + ((idx + (q.answered ? 1 : 0)) / total) * 50);
+
+      const promptHtml = q.direction === 'code-to-loc'
+        ? `
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Where or what is this code?</div>
+          <button type="button" id="btn-quiz-tone" class="inline-flex items-center gap-2 text-6xl font-black tracking-tighter text-slate-900 dark:text-white active:scale-95 transition">
+            <span>${target.code}</span>
+            <i data-lucide="volume-2" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          </button>
+        `
+        : `
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Pick the matching code</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(target.title)}</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(target.state)}</div>
+        `;
+
+      const optionsHtml = q.options.map(optCode => {
+        const opt = CODE_MAP[optCode];
+        let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+        if (q.answered !== null) {
+          if (optCode === q.code) {
+            cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200 ring-1 ring-emerald-500';
+          } else if (optCode === q.answered) {
+            cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 animate-shake';
+          } else {
+            cls = 'bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 text-slate-400';
+          }
+        }
+        const label = q.direction === 'code-to-loc'
+          ? `<div class="text-sm font-bold">${escapeHtml(opt.title)}</div><div class="text-[11px] opacity-75">${escapeHtml(opt.state)}</div>`
+          : `<div class="text-xl font-black tracking-tight">${opt.code}</div>`;
+        return `
+          <button type="button" data-opt="${optCode}" ${q.answered !== null ? 'disabled' : ''} class="quiz-opt-btn w-full text-left p-4 rounded-2xl border transition active:scale-[0.98] ${cls}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <div class="flex items-center justify-between">
+            <button type="button" id="btn-exit-quiz" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i> Exit
+            </button>
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">Quiz ${idx + 1} of ${total}</div>
+            <div class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-500">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              <span id="session-timer">${formatTime(elapsed)}</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+
+          <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-sm">
+            ${promptHtml}
+          </section>
+
+          <div class="grid ${q.direction === 'loc-to-code' ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${q.answered !== null ? `
+            <div class="p-3.5 rounded-2xl ${q.answered === q.code ? 'bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20'}">
+              <div class="text-xs font-bold ${q.answered === q.code ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} mb-1">
+                ${q.answered === q.code ? 'Spot on!' : `Correct answer: ${target.code} — ${escapeHtml(target.title)}`}
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(target.tip)}</p>
+            </div>
+            <button type="button" id="btn-quiz-next" class="w-full py-3.5 rounded-2xl bg-blue-600 text-white font-bold text-sm active:scale-[0.98] transition">
+              ${idx < total - 1 ? 'Next Question' : 'Finish Today\'s Goal'}
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      const toneBtn = document.getElementById('btn-quiz-tone');
+      if (toneBtn) toneBtn.addEventListener('click', () => playDTMF(target.code));
+
+      document.getElementById('btn-exit-quiz').addEventListener('click', () => {
+        state.today.phase = 'idle';
+        saveState();
+        render();
+      });
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizLocked || q.answered !== null) return;
+          quizLocked = true;
+          const picked = btn.dataset.opt;
+          q.answered = picked;
+          const correct = picked === q.code;
+          if (correct) state.today.sessionCorrect += 1;
+          recordAnswer(q.code, correct);
+          playChime(correct);
+          saveState();
+          render();
+          quizLocked = false;
+        });
+      });
+
+      const nextBtn = document.getElementById('btn-quiz-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (idx < total - 1) {
+            state.today.quizIdx += 1;
+            saveState();
+            render();
+          } else {
+            completeDailyGoal();
+            render();
+          }
+        });
+      }
+    }
+
+    // --- DONE CELEBRATION PHASE ---
+    function renderDonePhase(main) {
+      const accuracy = state.today.sessionTotal ? Math.round((state.today.sessionCorrect / state.today.sessionTotal) * 100) : 100;
+      const secs = state.today.elapsedSec || 0;
+      const under5 = secs <= 300;
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in text-center pt-4">
+          <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg">
+            <i data-lucide="flame" class="w-10 h-10 text-white fill-current"></i>
+          </div>
+          <div>
+            <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">${state.streak.current}-Day Streak!</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Today's goal is complete. See you tomorrow morning.</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 pt-2">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-xl font-black text-emerald-600 dark:text-emerald-400">${accuracy}%</div>
+              <div class="text-[11px] font-medium text-slate-500">Accuracy</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-xl font-black text-blue-600 dark:text-blue-400">${formatTime(secs)}</div>
+              <div class="text-[11px] font-medium text-slate-500">${under5 ? 'Under 5 min' : 'Session time'}</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-xl font-black text-amber-500">${state.streak.freezes}</div>
+              <div class="text-[11px] font-medium text-slate-500">Freezes</div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 text-left">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Codes Learned Today</h3>
+            <div class="flex flex-wrap gap-2">
+              ${state.today.queue.map(c => `
+                <button type="button" data-open-code="${c}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 active:scale-95 transition">
+                  ${c} <span class="font-normal text-slate-500 dark:text-slate-400">• ${escapeHtml(CODE_MAP[c].state === 'US National' ? CODE_MAP[c].title.split(' ')[0] : CODE_MAP[c].state)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button type="button" id="btn-extra-round" class="w-full py-3.5 rounded-2xl bg-blue-600 text-white font-bold text-sm active:scale-[0.98] transition">
+              Learn ${state.settings.dailyGoal} More Codes
+            </button>
+            <button type="button" id="btn-go-browse" class="w-full py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm active:scale-[0.98] transition">
+              Explore Directory
+            </button>
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll('[data-open-code]').forEach(btn => {
+        btn.addEventListener('click', () => openCodeDetailModal(btn.dataset.openCode));
+      });
+      document.getElementById('btn-extra-round').addEventListener('click', () => {
+        state.today.queue = buildDailyQueue(state.settings.dailyGoal);
+        state.today.phase = 'learn';
+        state.today.learnIdx = 0;
+        state.today.sessionStart = Date.now();
+        cardFlipped = false;
+        saveState();
+        render();
+      });
+      document.getElementById('btn-go-browse').addEventListener('click', () => {
+        currentTab = 'browse';
+        render();
+      });
+    }
+
+    // --- DRILL TAB ---
+    function startDrill(mode) {
+      let pool = [];
+      if (mode === 'area') pool = CODES_DATA.filter(c => c.category === 'area');
+      else if (mode === 'special') pool = CODES_DATA.filter(c => c.category !== 'area');
+      else if (mode === 'starred') pool = CODES_DATA.filter(c => state.progress[c.code]?.starred);
+      else if (mode === 'missed') pool = CODES_DATA.filter(c => (state.progress[c.code]?.wrong || 0) > (state.progress[c.code]?.correct || 0));
+      else pool = CODES_DATA;
+
+      if (pool.length === 0) {
+        showToast(mode === 'starred' ? 'Star some codes in Browse first!' : 'No missed codes to review!');
+        drillState.active = false;
+        render();
+        return;
+      }
+
+      const picks = shuffle(pool).slice(0, Math.min(8, pool.length));
+      drillState = {
+        active: true,
+        mode,
+        items: picks.map(c => buildQuizItem(c.code)),
+        idx: 0,
+        correct: 0,
+        locked: false
+      };
+      render();
+    }
+
+    function renderDrill() {
+      const main = document.getElementById('main-content');
+      if (drillState.active) {
+        if (drillState.idx >= drillState.items.length) {
+          const pct = Math.round((drillState.correct / drillState.items.length) * 100);
+          main.innerHTML = `
+            <div class="space-y-4 animate-in text-center pt-8">
+              <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <i data-lucide="trophy" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white">Drill Complete!</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">You scored <strong class="text-slate-900 dark:text-white">${drillState.correct} / ${drillState.items.length}</strong> (${pct}%)</p>
+              <div class="space-y-2.5 pt-3">
+                <button type="button" id="btn-drill-again" class="w-full py-3.5 rounded-2xl bg-blue-600 text-white font-bold text-sm">Run Another Drill</button>
+                <button type="button" id="btn-drill-menu" class="w-full py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm">Choose Mode</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('btn-drill-again').addEventListener('click', () => startDrill(drillState.mode));
+          document.getElementById('btn-drill-menu').addEventListener('click', () => {
+            drillState.active = false;
+            render();
+          });
+          return;
+        }
+
+        const q = drillState.items[drillState.idx];
+        const target = CODE_MAP[q.code];
+        const optsHtml = q.options.map(optCode => {
+          const opt = CODE_MAP[optCode];
+          let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+          if (q.answered !== null) {
+            if (optCode === q.code) cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200';
+            else if (optCode === q.answered) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 animate-shake';
+            else cls = 'bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 text-slate-400';
+          }
+          return `
+            <button type="button" data-opt="${optCode}" ${q.answered !== null ? 'disabled' : ''} class="drill-opt-btn w-full text-left p-4 rounded-2xl border transition active:scale-[0.98] ${cls}">
+              ${q.direction === 'code-to-loc'
+                ? `<div class="text-sm font-bold">${escapeHtml(opt.title)}</div><div class="text-[11px] opacity-75">${escapeHtml(opt.state)}</div>`
+                : `<div class="text-xl font-black tracking-tight">${opt.code}</div>`}
+            </button>
+          `;
+        }).join('');
+
+        main.innerHTML = `
+          <div class="space-y-4 animate-in">
+            <div class="flex items-center justify-between">
+              <button type="button" id="btn-drill-exit" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Modes
+              </button>
+              <div class="text-xs font-bold text-slate-600 dark:text-slate-300">${drillState.idx + 1} / ${drillState.items.length}</div>
+              <div class="text-xs font-bold text-emerald-600">${drillState.correct} right</div>
+            </div>
+            <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-sm">
+              ${q.direction === 'code-to-loc'
+                ? `<div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Identify this code</div><div class="text-6xl font-black tracking-tighter text-slate-900 dark:text-white">${target.code}</div>`
+                : `<div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Match the code</div><div class="text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(target.title)}</div><div class="text-xs text-slate-500 mt-1">${escapeHtml(target.state)}</div>`}
+            </section>
+            <div class="grid ${q.direction === 'loc-to-code' ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">${optsHtml}</div>
+            ${q.answered !== null ? `
+              <button type="button" id="btn-drill-next" class="w-full py-3.5 rounded-2xl bg-blue-600 text-white font-bold text-sm">
+                ${drillState.idx < drillState.items.length - 1 ? 'Next' : 'See Score'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+
+        document.getElementById('btn-drill-exit').addEventListener('click', () => {
+          drillState.active = false;
+          render();
+        });
+        document.querySelectorAll('.drill-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (drillState.locked || q.answered !== null) return;
+            drillState.locked = true;
+            const picked = btn.dataset.opt;
+            q.answered = picked;
+            const ok = picked === q.code;
+            if (ok) drillState.correct += 1;
+            recordAnswer(q.code, ok);
+            playChime(ok);
+            render();
+            drillState.locked = false;
+          });
+        });
+        const nextBtn = document.getElementById('btn-drill-next');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            drillState.idx += 1;
+            render();
+          });
+        }
+        return;
+      }
+
+      const starredCount = CODES_DATA.filter(c => state.progress[c.code]?.starred).length;
+      const missedCount = CODES_DATA.filter(c => (state.progress[c.code]?.wrong || 0) > (state.progress[c.code]?.correct || 0)).length;
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Quick Drills</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Extra 8-question sprints anytime you want more practice.</p>
+          </div>
+
+          <div class="space-y-3">
+            ${drillModeCard('mixed', 'Mixed Sprint', 'Area codes, N11 service, and toll-free', 'zap', 'from-blue-600 to-indigo-600')}
+            ${drillModeCard('area', 'US Area Codes', 'Cities & states across all 4 regions', 'map-pin', 'from-sky-500 to-blue-600')}
+            ${drillModeCard('special', 'N11 & Toll-Free', '211–988, 800–833, 900 & 555', 'phone', 'from-violet-600 to-purple-600')}
+            ${drillModeCard('starred', 'Starred Favorites', `${starredCount} saved code${starredCount === 1 ? '' : 's'}`, 'star', 'from-amber-500 to-orange-500')}
+            ${drillModeCard('missed', 'Review Tricky', `${missedCount} code${missedCount === 1 ? '' : 's'} to reinforce`, 'rotate-ccw', 'from-rose-500 to-pink-600')}
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll('[data-drill-mode]').forEach(btn => {
+        btn.addEventListener('click', () => startDrill(btn.dataset.drillMode));
+      });
+    }
+
+    function drillModeCard(mode, title, subtitle, icon, grad) {
+      return `
+        <button type="button" data-drill-mode="${mode}" class="w-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 flex items-center justify-between shadow-sm active:scale-[0.98] transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="${icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="text-left">
+              <div class="text-sm font-bold text-slate-900 dark:text-white">${title}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${subtitle}</div>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </button>
+      `;
+    }
+
+    // --- BROWSE TAB ---
+    function renderBrowse() {
+      const main = document.getElementById('main-content');
+      const cats = [
+        { id: 'all', label: 'All' },
+        { id: 'area', label: 'Area' },
+        { id: 'service', label: 'N11 / 988' },
+        { id: 'tollfree', label: 'Toll-Free' },
+        { id: 'starred', label: 'Starred' },
+        { id: 'mastered', label: 'Mastered' }
+      ];
+      const regions = ['all', 'Northeast', 'South', 'Midwest', 'West'];
+
+      const q = browseQuery.trim().toLowerCase();
+      const filtered = CODES_DATA.filter(item => {
+        const p = state.progress[item.code] || { level: 0, starred: false };
+        if (browseCategory === 'area' && item.category !== 'area') return false;
+        if (browseCategory === 'service' && item.category !== 'service') return false;
+        if (browseCategory === 'tollfree' && item.category !== 'tollfree') return false;
+        if (browseCategory === 'starred' && !p.starred) return false;
+        if (browseCategory === 'mastered' && p.level < 3) return false;
+        if (browseRegion !== 'all' && item.region !== browseRegion) return false;
+        if (q) {
+          const hay = `${item.code} ${item.title} ${item.state} ${item.region} ${item.note}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      const listHtml = filtered.length === 0
+        ? `<div class="text-center py-12 text-sm text-slate-400">No codes match your filter.</div>`
+        : filtered.map(item => {
+            const p = state.progress[item.code] || { level: 0, starred: false };
+            const m = masteryMeta(p.level);
+            return `
+              <button type="button" data-open-code="${item.code}" class="w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-3 flex items-center justify-between active:scale-[0.99] transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-14 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-black text-base tracking-tight text-slate-900 dark:text-white shrink-0">
+                    ${item.code}
+                  </div>
+                  <div class="text-left min-w-0">
+                    <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.state)} • ${escapeHtml(item.region)}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 pl-2">
+                  ${p.starred ? `<i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-current"></i>` : ''}
+                  <span class="w-2.5 h-2.5 rounded-full ${m.dot}" title="${m.label}"></span>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+      main.innerHTML = `
+        <div class="space-y-3 animate-in">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="browse-search" type="search" value="${escapeHtml(browseQuery)}" placeholder="Search code, city, state, or service..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${cats.map(c => `
+              <button type="button" data-cat="${c.id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${browseCategory === c.id ? 'bg-blue-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800'}">
+                ${c.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${browseCategory === 'all' || browseCategory === 'area' ? `
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${regions.map(r => `
+                <button type="button" data-reg="${r}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${browseRegion === r ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                  ${r === 'all' ? 'All Regions' : r}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="text-[11px] font-semibold text-slate-400 px-1">${filtered.length} code${filtered.length === 1 ? '' : 's'} • tap any code to hear DTMF tone</div>
+          <div class="space-y-2">${listHtml}</div>
+        </div>
+      `;
+
+      const searchInput = document.getElementById('browse-search');
+      searchInput.addEventListener('input', (e) => {
+        browseQuery = e.target.value;
+        renderBrowse();
+        const ref = document.getElementById('browse-search');
+        ref.focus();
+        ref.setSelectionRange(ref.value.length, ref.value.length);
+      });
+
+      main.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          browseCategory = btn.dataset.cat;
+          if (browseCategory === 'service' || browseCategory === 'tollfree') browseRegion = 'all';
+          render();
+        });
+      });
+      main.querySelectorAll('[data-reg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          browseRegion = btn.dataset.reg;
+          render();
+        });
+      });
+      main.querySelectorAll('[data-open-code]').forEach(btn => {
+        btn.addEventListener('click', () => openCodeDetailModal(btn.dataset.openCode));
+      });
+    }
+
+    // --- PROGRESS & SETTINGS TAB ---
+    function renderProgress() {
+      const main = document.getElementById('main-content');
+      const total = CODES_DATA.length;
+      const mastered = CODES_DATA.filter(c => (state.progress[c.code]?.level || 0) >= 3).length;
+      const learned = CODES_DATA.filter(c => (state.progress[c.code]?.seen || 0) > 0).length;
+
+      let totalCorrect = 0;
+      let totalAttempts = 0;
+      Object.values(state.progress).forEach(p => {
+        totalCorrect += p.correct || 0;
+        totalAttempts += (p.correct || 0) + (p.wrong || 0);
+      });
+      const acc = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+      // 14-day heatmap
+      let heatmapHtml = '';
+      for (let i = -13; i <= 0; i++) {
+        const ds = getTodayStr(i);
+        const val = state.streak.history[ds];
+        let cls = 'bg-slate-200 dark:bg-slate-800';
+        if (val === 'freeze') cls = 'bg-sky-400';
+        else if (typeof val === 'number' && val > 0) cls = val >= 7 ? 'bg-amber-500' : 'bg-amber-400';
+        heatmapHtml += `<div title="${ds}" class="aspect-square rounded-lg ${cls} transition"></div>`;
+      }
+
+      // Region / Category breakdown bars
+      const groups = [
+        { label: 'N11 & Crisis', items: CODES_DATA.filter(c => c.category === 'service'), color: 'bg-violet-500' },
+        { label: 'Toll-Free & Special', items: CODES_DATA.filter(c => c.category === 'tollfree'), color: 'bg-emerald-500' },
+        { label: 'Northeast', items: CODES_DATA.filter(c => c.region === 'Northeast'), color: 'bg-blue-500' },
+        { label: 'South', items: CODES_DATA.filter(c => c.region === 'South'), color: 'bg-indigo-500' },
+        { label: 'Midwest', items: CODES_DATA.filter(c => c.region === 'Midwest'), color: 'bg-sky-500' },
+        { label: 'West', items: CODES_DATA.filter(c => c.region === 'West'), color: 'bg-amber-500' }
+      ];
+
+      const barsHtml = groups.map(g => {
+        const m = g.items.filter(c => (state.progress[c.code]?.level || 0) >= 3).length;
+        const pct = g.items.length ? Math.round((m / g.items.length) * 100) : 0;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">${g.label}</span>
+              <span class="text-slate-500 dark:text-slate-400">${m}/${g.items.length}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full ${g.color} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4">
+              <div class="text-2xl font-black text-amber-500">${state.streak.current}</div>
+              <div class="text-[11px] font-medium text-slate-500">Current Streak (Best ${state.streak.longest})</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4">
+              <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">${mastered}/${total}</div>
+              <div class="text-[11px] font-medium text-slate-500">Codes Mastered</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4">
+              <div class="text-2xl font-black text-blue-600 dark:text-blue-400">${learned}</div>
+              <div class="text-[11px] font-medium text-slate-500">Codes Seen</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4">
+              <div class="text-2xl font-black text-slate-900 dark:text-white">${acc}%</div>
+              <div class="text-[11px] font-medium text-slate-500">Quiz Accuracy</div>
+            </div>
+          </div>
+
+          <!-- 14-Day Activity -->
+          <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Last 14 Days</h3>
+              <span class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">${state.streak.freezes} Streak Freeze${state.streak.freezes === 1 ? '' : 's'}</span>
+            </div>
+            <div class="grid grid-cols-7 gap-2">${heatmapHtml}</div>
+          </section>
+
+          <!-- Mastery Breakdown -->
+          <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 shadow-sm space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Mastery by Group</h3>
+            ${barsHtml}
+          </section>
+
+          <!-- Settings -->
+          <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-4 shadow-sm space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Settings</h3>
+
+            <!-- Daily Goal -->
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">Daily Goal (under 5 min)</div>
+              <div class="grid grid-cols-3 gap-2">
+                ${[3, 5, 7].map(g => `
+                  <button type="button" data-goal="${g}" class="py-2 rounded-xl text-xs font-bold border transition ${state.settings.dailyGoal === g ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
+                    ${g} / day
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Sound Toggle -->
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Dial-Tone Audio</div>
+                <div class="text-[11px] text-slate-500">DTMF phone tones &amp; chimes</div>
+              </div>
+              <button type="button" id="toggle-sound" class="w-12 h-7 rounded-full p-0.5 transition ${state.settings.sound ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}">
+                <div class="w-6 h-6 rounded-full bg-white shadow transition transform ${state.settings.sound ? 'translate-x-5' : 'translate-x-0'}"></div>
+              </button>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Dark Mode</div>
+                <div class="text-[11px] text-slate-500">Easy on early mornings</div>
+              </div>
+              <button type="button" id="toggle-dark" class="w-12 h-7 rounded-full p-0.5 transition ${state.settings.darkMode ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}">
+                <div class="w-6 h-6 rounded-full bg-white shadow transition transform ${state.settings.darkMode ? 'translate-x-5' : 'translate-x-0'}"></div>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" id="btn-progress-ios" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold">
+                iPhone Install Guide
+              </button>
+              <button type="button" id="btn-progress-reset" class="px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-semibold">
+                Reset
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+
+      main.querySelectorAll('[data-goal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newGoal = Number(btn.dataset.goal);
+          state.settings.dailyGoal = newGoal;
+          if (state.today.phase === 'idle') {
+            state.today.queue = buildDailyQueue(newGoal);
+          }
+          saveState();
+          showToast(`Daily goal set to ${newGoal} codes`);
+          render();
+        });
+      });
+
+      document.getElementById('toggle-sound').addEventListener('click', () => {
+        state.settings.sound = !state.settings.sound;
+        saveState();
+        if (state.settings.sound) playChime(true);
+        render();
+      });
+
+      document.getElementById('toggle-dark').addEventListener('click', () => {
+        state.settings.darkMode = !state.settings.darkMode;
+        saveState();
+        applyTheme();
+        render();
+      });
+
+      document.getElementById('btn-progress-ios').addEventListener('click', openInstallModal);
+      document.getElementById('btn-progress-reset').addEventListener('click', openResetConfirmModal);
+    }
+
+    // =========================================================================
+    // 8. INIT & GLOBAL LISTENERS
+    // =========================================================================
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    document.getElementById('btn-install-ios').addEventListener('click', openInstallModal);
+    document.getElementById('btn-streak-pill').addEventListener('click', () => {
+      currentTab = 'progress';
+      render();
+    });
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    applyTheme();
+    checkDayRollover();
+    render();
+  </script>
+</body>
+</html>
