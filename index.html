@@ -133,25 +133,29 @@
 
     <!-- iOS Bottom Tab Bar -->
     <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/92 dark:bg-[#111827]/92 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800/80 px-1 pt-2 flex items-center justify-around">
-      <button type="button" data-tab="today" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl transition active:scale-95">
+      <button type="button" data-tab="today" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl transition active:scale-95">
         <i data-lucide="sun" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Today</span>
+        <span class="text-[9.5px] font-semibold">Today</span>
       </button>
-      <button type="button" data-tab="drill" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl transition active:scale-95">
-        <i data-lucide="zap" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Drill</span>
+      <button type="button" data-tab="zip" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl transition active:scale-95">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+        <span class="text-[9.5px] font-semibold">ZIP</span>
       </button>
-      <button type="button" data-tab="geo" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl transition active:scale-95">
+      <button type="button" data-tab="geo" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl transition active:scale-95">
         <i data-lucide="globe" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">GeoGuessr</span>
+        <span class="text-[9.5px] font-semibold">Geo</span>
       </button>
-      <button type="button" data-tab="browse" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl transition active:scale-95">
+      <button type="button" data-tab="drill" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl transition active:scale-95">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+        <span class="text-[9.5px] font-semibold">Drill</span>
+      </button>
+      <button type="button" data-tab="browse" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl transition active:scale-95">
         <i data-lucide="search" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Browse</span>
+        <span class="text-[9.5px] font-semibold">Browse</span>
       </button>
-      <button type="button" data-tab="progress" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl transition active:scale-95">
+      <button type="button" data-tab="progress" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl transition active:scale-95">
         <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Progress</span>
+        <span class="text-[9.5px] font-semibold">Stats</span>
       </button>
     </nav>
   </div>
@@ -311,93 +315,82 @@
       { code: "995xx", category: "zip", region: "West", title: "Anchorage, AK (ZIP Prefix)", state: "AK", tz: "AKST", note: "Alaska uses 995–999, ending at 99950 in Ketchikan (highest US ZIP).", tip: "995–999 = Alaska." }
     ];
 
-    // --- NON-US GEOGUESSR PHONE & AREA CODES (Tool-verified) ---
-    const GEO_COUNTRY_GUIDES = {
-      "Brazil": "S+ Tier GeoGuessr meta! 2-digit DDD codes: 11–19 São Paulo, 21–24 Rio, 31–38 Minas Gerais, 41–49 PR/SC, 51–55 Rio Grande do Sul, 61–69 Central-West/North, 71–79 Bahia/SE, 81–89 Northeast, 91–99 North/Amazon.",
-      "Australia": "Landlines only: 02 NSW/ACT, 03 VIC/TAS, 07 QLD, 08 WA/SA/NT. Warning: 04 is mobile and can be anywhere in Australia!",
-      "Japan": "Generally lower numbers north → higher numbers south: 011 Sapporo, 022 Sendai, 03 Tokyo, 052 Nagoya, 06 Osaka, 075 Kyoto, 082 Hiroshima, 092 Fukuoka, 098 Okinawa.",
-      "France": "Super clean clockwise spiral: 01 Paris, 02 Northwest, 03 Northeast, 04 Southeast, 05 Southwest. (06/07 are mobile = anywhere!)",
-      "Germany": "Shorter code = bigger city: 030 Berlin, 040 Hamburg, 069 Frankfurt, 089 Munich. Leading 0 drops after +49; 015/016/017 are mobile.",
-      "UK": "Major city area codes: 020 London, 0121 Birmingham, 0161 Manchester, 0131 Edinburgh, 0141 Glasgow.",
-      "Canada": "Shares +1 with the US! Knowing these instantly separates Canada from US in duels.",
-      "South Africa": "01x Gauteng/NE, 02x Western/Northern Cape, 03x KwaZulu-Natal, 04x Eastern Cape, 05x Free State. Drop leading 0 after +27."
+    // --- NON-US GEOGUESSR COUNTRY CALLING EXTENSIONS (ITU / Tool-verified) ---
+    const GEO_REGION_GUIDES = {
+      "Americas": "Zone 1 (+1) = US, Canada & much of the Caribbean. Zone 5 (+5x) = Mexico & Central/South America (+55 Brazil, +54 Argentina, +56 Chile, +57 Colombia, +52 Mexico, +51 Peru).",
+      "Europe": "Zone 3 & Zone 4 = Europe. Bigger legacy countries got 2 digits (+33 FR, +34 ES, +39 IT, +44 UK, +49 DE); smaller/newer ones got 3 digits (+351 PT, +353 IE, +354 IS, +358 FI, +370–372 Baltics, +420 CZ).",
+      "Asia": "Zone 6 (+6x) = SE Asia (+60 MY, +62 ID, +63 PH, +65 SG, +66 TH). Zone 8 (+8x) = East Asia (+81 JP, +82 KR, +84 VN, +86 CN, +886 TW). Zone 9 (+9x) = South/West Asia (+90 TR, +91 IN).",
+      "Oceania": "Australia is +61 and New Zealand is +64 (both inside Zone 6 alongside SE Asia).",
+      "Africa": "Zone 2 (+2x) covers Africa! Key GeoGuessr countries: +27 South Africa, +20 Egypt, +254 Kenya, +267 Botswana, +221 Senegal, +216 Tunisia."
     };
 
     const GEO_CODES_DATA = [
-      // Brazil (+55 DDD)
-      { code: "BR-11", display: "11", country: "Brazil", dial: "+55", title: "São Paulo (Metro)", region: "Southeast", tip: "1x = São Paulo state. 11 is the capital metro." },
-      { code: "BR-19", display: "19", country: "Brazil", dial: "+55", title: "Campinas, SP", region: "Southeast", tip: "12–19 cover the interior/coast of São Paulo state." },
-      { code: "BR-21", display: "21", country: "Brazil", dial: "+55", title: "Rio de Janeiro (Metro)", region: "Southeast", tip: "21/22/24 = Rio de Janeiro state; 27/28 = Espírito Santo." },
-      { code: "BR-31", display: "31", country: "Brazil", dial: "+55", title: "Belo Horizonte, MG", region: "Southeast", tip: "All 3x codes (31–35, 37–38) = Minas Gerais." },
-      { code: "BR-41", display: "41", country: "Brazil", dial: "+55", title: "Curitiba, PR", region: "South", tip: "41–46 = Paraná; 47–49 = Santa Catarina." },
-      { code: "BR-48", display: "48", country: "Brazil", dial: "+55", title: "Florianópolis, SC", region: "South", tip: "Santa Catarina island & southern coast." },
-      { code: "BR-51", display: "51", country: "Brazil", dial: "+55", title: "Porto Alegre, RS", region: "South", tip: "All 5x codes (51, 53–55) = Rio Grande do Sul." },
-      { code: "BR-61", display: "61", country: "Brazil", dial: "+55", title: "Brasília (DF)", region: "Central-West", tip: "Capital district + surrounding Goiás." },
-      { code: "BR-62", display: "62", country: "Brazil", dial: "+55", title: "Goiânia, GO", region: "Central-West", tip: "62/64 = Goiás; 65/66 = MT; 67 = MS." },
-      { code: "BR-71", display: "71", country: "Brazil", dial: "+55", title: "Salvador, BA", region: "Northeast", tip: "71/73–75/77 = Bahia; 79 = Sergipe." },
-      { code: "BR-81", display: "81", country: "Brazil", dial: "+55", title: "Recife, PE", region: "Northeast", tip: "81/87 = Pernambuco." },
-      { code: "BR-85", display: "85", country: "Brazil", dial: "+55", title: "Fortaleza, CE", region: "Northeast", tip: "85/88 = Ceará." },
-      { code: "BR-91", display: "91", country: "Brazil", dial: "+55", title: "Belém, PA", region: "North", tip: "91/93/94 = Pará (eastern Amazon)." },
-      { code: "BR-92", display: "92", country: "Brazil", dial: "+55", title: "Manaus, AM", region: "North", tip: "92/97 = Amazonas (western Amazon)." },
-      { code: "BR-98", display: "98", country: "Brazil", dial: "+55", title: "São Luís, MA", region: "Northeast/North", tip: "98/99 = Maranhão." },
+      // Americas
+      { code: "+1", display: "+1", country: "US & Canada (+ Caribbean)", region: "Americas", title: "North American Numbering Plan", tip: "Shared by the US, Canada, and 20+ Caribbean nations — check area code/signs to tell them apart." },
+      { code: "+51", display: "+51", country: "Peru", region: "Americas", title: "Peru", tip: "Zone 5 = Latin America. 51 sits just west of Mexico (+52)." },
+      { code: "+52", display: "+52", country: "Mexico", region: "Americas", title: "Mexico", tip: "52 = Mexico (common on storefronts & billboards)." },
+      { code: "+54", display: "+54", country: "Argentina", region: "Americas", title: "Argentina", tip: "54 = Argentina (just before Brazil +55)." },
+      { code: "+55", display: "+55", country: "Brazil", region: "Americas", title: "Brazil", tip: "S+ Tier GeoGuessr extension! Often followed by a 2-digit DDD code." },
+      { code: "+56", display: "+56", country: "Chile", region: "Americas", title: "Chile", tip: "56 = Chile (southwestern neighbor of Argentina +54)." },
+      { code: "+57", display: "+57", country: "Colombia", region: "Americas", title: "Colombia", tip: "57 = Colombia (look for yellow license plates + +57)." },
+      { code: "+591", display: "+591", country: "Bolivia", region: "Americas", title: "Bolivia", tip: "59x = smaller South American countries (+591 BO, +593 EC, +598 UY)." },
+      { code: "+593", display: "+593", country: "Ecuador", region: "Americas", title: "Ecuador", tip: "593 = Ecuador (right on the equator)." },
+      { code: "+595", display: "+595", country: "Paraguay", region: "Americas", title: "Paraguay", tip: "595 = Paraguay." },
+      { code: "+598", display: "+598", country: "Uruguay", region: "Americas", title: "Uruguay", tip: "598 = Uruguay (tiny country between +54 and +55)." },
 
-      // Australia (+61)
-      { code: "AU-02", display: "02", country: "Australia", dial: "+61", title: "NSW & ACT (Sydney/Canberra)", region: "East", tip: "02 = Sydney, New South Wales, and Canberra." },
-      { code: "AU-03", display: "03", country: "Australia", dial: "+61", title: "VIC & TAS (Melbourne/Hobart)", region: "Southeast", tip: "03 = Victoria & Tasmania." },
-      { code: "AU-04", display: "04", country: "Australia", dial: "+61", title: "Mobile (Australia-wide)", region: "Non-Geographic", tip: "Trap! 04 numbers are mobile and give NO region clue." },
-      { code: "AU-07", display: "07", country: "Australia", dial: "+61", title: "Queensland (Brisbane)", region: "Northeast", tip: "07 = Brisbane & all of Queensland." },
-      { code: "AU-08", display: "08", country: "Australia", dial: "+61", title: "WA, SA & NT (Perth/Adelaide)", region: "West/Central", tip: "Covers half the continent (WA, SA, NT)." },
+      // Europe
+      { code: "+30", display: "+30", country: "Greece", region: "Europe", title: "Greece", tip: "Starts Zone 3 (Europe)." },
+      { code: "+31", display: "+31", country: "Netherlands", region: "Europe", title: "Netherlands", tip: "31 = Netherlands (yellow plates + +31)." },
+      { code: "+32", display: "+32", country: "Belgium", region: "Europe", title: "Belgium", tip: "32 = Belgium (right below Netherlands +31)." },
+      { code: "+33", display: "+33", country: "France", region: "Europe", title: "France", tip: "33 = France (33–34 pair: FR & ES)." },
+      { code: "+34", display: "+34", country: "Spain", region: "Europe", title: "Spain", tip: "34 = Spain (neighbor to France +33)." },
+      { code: "+36", display: "+36", country: "Hungary", region: "Europe", title: "Hungary", tip: "36 = Hungary." },
+      { code: "+39", display: "+39", country: "Italy", region: "Europe", title: "Italy", tip: "39 = Italy (also San Marino & Vatican)." },
+      { code: "+40", display: "+40", country: "Romania", region: "Europe", title: "Romania", tip: "Starts Zone 4 (Europe)." },
+      { code: "+41", display: "+41", country: "Switzerland", region: "Europe", title: "Switzerland", tip: "41 = Switzerland (Alpine red/white signs)." },
+      { code: "+43", display: "+43", country: "Austria", region: "Europe", title: "Austria", tip: "43 = Austria (just before UK +44)." },
+      { code: "+44", display: "+44", country: "United Kingdom", region: "Europe", title: "United Kingdom", tip: "44 = UK (England, Scotland, Wales, Northern Ireland)." },
+      { code: "+45", display: "+45", country: "Denmark", region: "Europe", title: "Denmark", tip: "Nordic climb: +45 DK, +46 SE, +47 NO." },
+      { code: "+46", display: "+46", country: "Sweden", region: "Europe", title: "Sweden", tip: "Nordic climb: +45 DK, +46 SE, +47 NO." },
+      { code: "+47", display: "+47", country: "Norway", region: "Europe", title: "Norway", tip: "Nordic climb: +45 DK, +46 SE, +47 NO." },
+      { code: "+48", display: "+48", country: "Poland", region: "Europe", title: "Poland", tip: "48 = Poland (right before Germany +49)." },
+      { code: "+49", display: "+49", country: "Germany", region: "Europe", title: "Germany", tip: "49 = Germany (biggest 2-digit in Zone 4)." },
+      { code: "+351", display: "+351", country: "Portugal", region: "Europe", title: "Portugal", tip: "351 = Portugal (35x European 3-digit cluster)." },
+      { code: "+353", display: "+353", country: "Ireland", region: "Europe", title: "Ireland", tip: "353 = Republic of Ireland." },
+      { code: "+354", display: "+354", country: "Iceland", region: "Europe", title: "Iceland", tip: "354 = Iceland (3-4-5 vibe)." },
+      { code: "+358", display: "+358", country: "Finland", region: "Europe", title: "Finland", tip: "358 = Finland (unlike DK/SE/NO which are +45/+46/+47)." },
+      { code: "+370", display: "+370", country: "Lithuania", region: "Europe", title: "Lithuania", tip: "Baltics north→south: +372 EE, +371 LV, +370 LT." },
+      { code: "+371", display: "+371", country: "Latvia", region: "Europe", title: "Latvia", tip: "Middle Baltic state (+370 LT, +371 LV, +372 EE)." },
+      { code: "+372", display: "+372", country: "Estonia", region: "Europe", title: "Estonia", tip: "Northernmost Baltic state (+372)." },
+      { code: "+380", display: "+380", country: "Ukraine", region: "Europe", title: "Ukraine", tip: "Former Yugoslavia block (+38x) starts near Ukraine +380." },
+      { code: "+385", display: "+385", country: "Croatia", region: "Europe", title: "Croatia", tip: "385 = Croatia (Adriatic coast)." },
+      { code: "+420", display: "+420", country: "Czech Republic", region: "Europe", title: "Czechia", tip: "Famous & easy: +420 CZ (Slovakia is +421)." },
 
-      // Japan (+81)
-      { code: "JP-011", display: "011", country: "Japan", dial: "+81", title: "Sapporo (Hokkaido)", region: "North", tip: "01x = far northern Japan." },
-      { code: "JP-022", display: "022", country: "Japan", dial: "+81", title: "Sendai (Tohoku)", region: "Northeast", tip: "02x = Tohoku / north-central Honshu." },
-      { code: "JP-03", display: "03", country: "Japan", dial: "+81", title: "Tokyo", region: "Kanto", tip: "Only 2 digits (03) for Tokyo." },
-      { code: "JP-045", display: "045", country: "Japan", dial: "+81", title: "Yokohama", region: "Kanto", tip: "Just south of Tokyo (03)." },
-      { code: "JP-052", display: "052", country: "Japan", dial: "+81", title: "Nagoya (Aichi)", region: "Chubu", tip: "Central Honshu hub between Tokyo & Osaka." },
-      { code: "JP-06", display: "06", country: "Japan", dial: "+81", title: "Osaka", region: "Kansai", tip: "Like Tokyo (03), Osaka gets a 2-digit code (06)." },
-      { code: "JP-075", display: "075", country: "Japan", dial: "+81", title: "Kyoto", region: "Kansai", tip: "Paired with Kobe (078) in 07x." },
-      { code: "JP-078", display: "078", country: "Japan", dial: "+81", title: "Kobe", region: "Kansai", tip: "Port city just west of Osaka." },
-      { code: "JP-082", display: "082", country: "Japan", dial: "+81", title: "Hiroshima", region: "Chugoku", tip: "08x = western Honshu & Shikoku." },
-      { code: "JP-092", display: "092", country: "Japan", dial: "+81", title: "Fukuoka (Kyushu)", region: "South", tip: "09x = Kyushu & Okinawa." },
-      { code: "JP-098", display: "098", country: "Japan", dial: "+81", title: "Okinawa (Naha)", region: "Far South", tip: "Subtropical island prefecture." },
+      // Asia
+      { code: "+60", display: "+60", country: "Malaysia", region: "Asia", title: "Malaysia", tip: "Zone 6 starts in SE Asia: +60 Malaysia." },
+      { code: "+62", display: "+62", country: "Indonesia", region: "Asia", title: "Indonesia", tip: "62 = Indonesia (super common on Indonesian shop banners)." },
+      { code: "+63", display: "+63", country: "Philippines", region: "Asia", title: "Philippines", tip: "63 = Philippines." },
+      { code: "+65", display: "+65", country: "Singapore", region: "Asia", title: "Singapore", tip: "65 = Singapore (tiny island city-state)." },
+      { code: "+66", display: "+66", country: "Thailand", region: "Asia", title: "Thailand", tip: "66 = Thailand (look for Thai script + +66)." },
+      { code: "+81", display: "+81", country: "Japan", region: "Asia", title: "Japan", tip: "81 = Japan (right before South Korea +82)." },
+      { code: "+82", display: "+82", country: "South Korea", region: "Asia", title: "South Korea", tip: "82 = South Korea." },
+      { code: "+84", display: "+84", country: "Vietnam", region: "Asia", title: "Vietnam", tip: "84 = Vietnam." },
+      { code: "+86", display: "+86", country: "China", region: "Asia", title: "China", tip: "86 = China." },
+      { code: "+90", display: "+90", country: "Turkey", region: "Asia", title: "Turkey (Türkiye)", tip: "90 = Turkey (huge GeoGuessr country!)." },
+      { code: "+91", display: "+91", country: "India", region: "Asia", title: "India", tip: "91 = India." },
+      { code: "+886", display: "+886", country: "Taiwan", region: "Asia", title: "Taiwan", tip: "886 = Taiwan (880 is Bangladesh, 852 Hong Kong)." },
 
-      // France (+33)
-      { code: "FR-01", display: "01", country: "France", dial: "+33", title: "Paris & Île-de-France", region: "Center-North", tip: "01 = Paris region." },
-      { code: "FR-02", display: "02", country: "France", dial: "+33", title: "Northwest France", region: "Northwest", tip: "Brittany, Normandy, Loire Valley." },
-      { code: "FR-03", display: "03", country: "France", dial: "+33", title: "Northeast France", region: "Northeast", tip: "Clockwise from 02: Alsace, Lille, Burgundy." },
-      { code: "FR-04", display: "04", country: "France", dial: "+33", title: "Southeast France", region: "Southeast", tip: "Lyon, Marseille, Alps, Riviera." },
-      { code: "FR-05", display: "05", country: "France", dial: "+33", title: "Southwest France", region: "Southwest", tip: "Bordeaux, Toulouse, Pyrenees." },
+      // Oceania
+      { code: "+61", display: "+61", country: "Australia", region: "Oceania", title: "Australia", tip: "61 = Australia (shares Zone 6 with SE Asia)." },
+      { code: "+64", display: "+64", country: "New Zealand", region: "Oceania", title: "New Zealand", tip: "64 = New Zealand." },
 
-      // Germany (+49)
-      { code: "DE-030", display: "030", country: "Germany", dial: "+49", title: "Berlin", region: "East", tip: "03x = eastern Germany." },
-      { code: "DE-040", display: "040", country: "Germany", dial: "+49", title: "Hamburg", region: "North", tip: "04x = northern coast." },
-      { code: "DE-069", display: "069", country: "Germany", dial: "+49", title: "Frankfurt am Main", region: "Central", tip: "Financial hub (69)." },
-      { code: "DE-089", display: "089", country: "Germany", dial: "+49", title: "Munich", region: "South", tip: "08x = Bavaria / south." },
-      { code: "DE-0221", display: "0221", country: "Germany", dial: "+49", title: "Cologne (Köln)", region: "West", tip: "02x = western Germany / Rhine-Ruhr." },
-      { code: "DE-0211", display: "0211", country: "Germany", dial: "+49", title: "Düsseldorf", region: "West", tip: "Just north of Cologne (0221)." },
-      { code: "DE-0711", display: "0711", country: "Germany", dial: "+49", title: "Stuttgart", region: "Southwest", tip: "07x = Baden-Württemberg." },
-
-      // UK (+44)
-      { code: "UK-020", display: "020", country: "UK", dial: "+44", title: "London", region: "South England", tip: "020 is always London (often shown as 020 7 or 020 8)." },
-      { code: "UK-0121", display: "0121", country: "UK", dial: "+44", title: "Birmingham", region: "Midlands", tip: "0121 = West Midlands." },
-      { code: "UK-0161", display: "0161", country: "UK", dial: "+44", title: "Manchester", region: "North England", tip: "0161 = Greater Manchester." },
-      { code: "UK-0131", display: "0131", country: "UK", dial: "+44", title: "Edinburgh", region: "Scotland", tip: "Scotland's capital (0131)." },
-      { code: "UK-0141", display: "0141", country: "UK", dial: "+44", title: "Glasgow", region: "Scotland", tip: "Scotland's largest city (0141)." },
-
-      // Canada (+1)
-      { code: "CA-416", display: "416", country: "Canada", dial: "+1", title: "Toronto, ON", region: "Ontario", tip: "Original Toronto code (overlays 647/437)." },
-      { code: "CA-514", display: "514", country: "Canada", dial: "+1", title: "Montréal, QC", region: "Quebec", tip: "Bilingual/French signs + 514 = Montréal." },
-      { code: "CA-604", display: "604", country: "Canada", dial: "+1", title: "Vancouver, BC", region: "British Columbia", tip: "Pacific coast Canada." },
-      { code: "CA-403", display: "403", country: "Canada", dial: "+1", title: "Calgary, AB", region: "Alberta", tip: "Original Alberta code." },
-      { code: "CA-613", display: "613", country: "Canada", dial: "+1", title: "Ottawa, ON", region: "Ontario", tip: "Canada's capital city." },
-
-      // South Africa (+27)
-      { code: "ZA-011", display: "011", country: "South Africa", dial: "+27", title: "Johannesburg", region: "Gauteng", tip: "01x = Gauteng/NE; 011 (and 010) = Joburg." },
-      { code: "ZA-012", display: "012", country: "South Africa", dial: "+27", title: "Pretoria (Tshwane)", region: "Gauteng", tip: "Right north of Joburg (011)." },
-      { code: "ZA-021", display: "021", country: "South Africa", dial: "+27", title: "Cape Town", region: "Western Cape", tip: "02x = Western & Northern Cape." },
-      { code: "ZA-031", display: "031", country: "South Africa", dial: "+27", title: "Durban", region: "KwaZulu-Natal", tip: "03x = KwaZulu-Natal coast." },
-      { code: "ZA-041", display: "041", country: "South Africa", dial: "+27", title: "Gqeberha (Port Elizabeth)", region: "Eastern Cape", tip: "04x = Eastern Cape." },
-      { code: "ZA-051", display: "051", country: "South Africa", dial: "+27", title: "Bloemfontein", region: "Free State", tip: "05x = Free State." }
+      // Africa
+      { code: "+20", display: "+20", country: "Egypt", region: "Africa", title: "Egypt", tip: "Starts Zone 2 (Africa)." },
+      { code: "+27", display: "+27", country: "South Africa", region: "Africa", title: "South Africa", tip: "Most frequent African GeoGuessr code (+27)." },
+      { code: "+216", display: "+216", country: "Tunisia", region: "Africa", title: "Tunisia", tip: "216 = Tunisia (North Africa)." },
+      { code: "+221", display: "+221", country: "Senegal", region: "Africa", title: "Senegal", tip: "221 = Senegal (famous roof-rack Google car)." },
+      { code: "+254", display: "+254", country: "Kenya", region: "Africa", title: "Kenya", tip: "254 = Kenya (famous snorkel car!)." },
+      { code: "+267", display: "+267", country: "Botswana", region: "Africa", title: "Botswana", tip: "267 = Botswana (southern Africa)." }
     ];
 
     const CODE_MAP = {};
@@ -450,8 +443,17 @@
     let browseCategory = 'all';
     let browseRegion = 'all';
     let drillState = { active: false, mode: 'mixed', items: [], idx: 0, correct: 0, locked: false };
-    let geoCountry = 'All';
+    let geoRegion = 'All';
+    let geoView = 'learn'; // learn | quiz | browse
+    let geoLearnIdx = 0;
+    let geoLearnFlipped = false;
     let geoDrill = { active: false, items: [], idx: 0, correct: 0, locked: false };
+
+    let zipView = 'learn'; // learn | quiz | browse
+    let zipFilter = 'all'; // all | zones | cities
+    let zipLearnIdx = 0;
+    let zipLearnFlipped = false;
+    let zipDrill = { active: false, items: [], idx: 0, correct: 0, locked: false };
 
     function loadState() {
       try {
@@ -949,6 +951,7 @@
       updateChrome();
       stopTimer();
       if (currentTab === 'today') renderToday();
+      else if (currentTab === 'zip') renderZip();
       else if (currentTab === 'drill') renderDrill();
       else if (currentTab === 'geo') renderGeo();
       else if (currentTab === 'browse') renderBrowse();
@@ -1612,148 +1615,441 @@
       `;
     }
 
-    // --- GEOGUESSR (NON-US PHONE CODES) TAB ---
+    // --- US ZIP CODES TAB (LEARN + QUIZ + BROWSE) ---
+    function getZipPool() {
+      const allZips = CODES_DATA.filter(c => c.category === 'zip');
+      if (zipFilter === 'zones') return allZips.filter(c => c.code.endsWith('XXXX'));
+      if (zipFilter === 'cities') return allZips.filter(c => !c.code.endsWith('XXXX'));
+      return allZips;
+    }
+
+    function startZipQuiz() {
+      const pool = getZipPool();
+      const picks = shuffle(pool).slice(0, Math.min(8, pool.length));
+      const allZips = CODES_DATA.filter(c => c.category === 'zip');
+      zipDrill = {
+        active: true,
+        items: picks.map(target => {
+          const opts = shuffle([target, ...shuffle(allZips.filter(c => c.code !== target.code)).slice(0, 3)]).map(c => c.code);
+          const direction = Math.random() > 0.45 ? 'code-to-loc' : 'loc-to-code';
+          return { code: target.code, direction, options: opts, answered: null };
+        }),
+        idx: 0,
+        correct: 0,
+        locked: false
+      };
+      zipView = 'quiz';
+      render();
+    }
+
+    function renderZip() {
+      const main = document.getElementById('main-content');
+      const pool = getZipPool();
+      if (zipLearnIdx >= pool.length) zipLearnIdx = 0;
+
+      const modeTabs = `
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80">
+          ${[['learn', 'Learn'], ['quiz', 'Quiz'], ['browse', 'List']].map(([id, label]) => `
+            <button type="button" data-zip-view="${id}" class="py-2 rounded-xl text-xs font-bold transition ${zipView === id ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500 dark:text-slate-400'}">${label}</button>
+          `).join('')}
+        </div>
+      `;
+
+      const filterChips = `
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          ${[['all', 'All ZIPs (21)'], ['zones', 'Zones 0–9'], ['cities', 'Major Cities']].map(([id, label]) => `
+            <button type="button" data-zip-filter="${id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${zipFilter === id ? 'bg-amber-500 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800'}">${label}</button>
+          `).join('')}
+        </div>
+      `;
+
+      let bodyHtml = '';
+
+      if (zipView === 'learn') {
+        const item = pool[zipLearnIdx];
+        const p = getCodeProgress(item.code);
+        const pct = Math.round(((zipLearnIdx + 1) / pool.length) * 100);
+        bodyHtml = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 px-1">
+            <span>Card ${zipLearnIdx + 1} of ${pool.length}</span>
+            <span>Tap card to flip</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+
+          <div class="card-flip-perspective">
+            <div id="zip-card-inner" class="card-flip-inner ${zipLearnFlipped ? 'is-flipped' : ''} min-h-[300px] cursor-pointer">
+              <div class="card-face absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">US ZIP Code</span>
+                  <button type="button" id="btn-zip-star" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center ${p.starred ? 'text-amber-500' : 'text-slate-400'}">
+                    <i data-lucide="star" class="w-4 h-4 ${p.starred ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+                <div class="text-center my-4">
+                  <div class="text-6xl font-black tracking-tighter text-slate-900 dark:text-white leading-none">${escapeHtml(item.code)}</div>
+                  <p class="mt-4 text-xs font-medium text-slate-400">Tap to reveal region &amp; GeoGuessr tip</p>
+                </div>
+                <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Flip Card
+                </div>
+              </div>
+              <div class="card-face card-back absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-500/40 shadow-md p-6 flex flex-col justify-between">
+                <div class="text-sm font-black text-amber-600 dark:text-amber-400">${escapeHtml(item.code)} • ${escapeHtml(item.region)}</div>
+                <div class="my-2">
+                  <h3 class="text-xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(item.title)}</h3>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(item.state)}</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${escapeHtml(item.note)}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-0.5">Memory Hook</div>
+                  <p class="text-xs text-amber-900 dark:text-amber-100 font-medium">${escapeHtml(item.tip)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btn-zip-prev" class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm active:scale-95 transition">Prev</button>
+            <button type="button" id="btn-zip-next" class="flex-1 py-3 rounded-2xl bg-amber-500 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">${zipLearnIdx < pool.length - 1 ? 'Next Card' : 'Quiz These ZIPs'}</button>
+          </div>
+        `;
+      } else if (zipView === 'quiz') {
+        if (!zipDrill.active) {
+          bodyHtml = `
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-6 text-center space-y-3 shadow-sm">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i data-lucide="mail" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">ZIP Code Sprint</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">8 quick questions on USPS zones 0–9 and iconic GeoGuessr city prefixes.</p>
+              <button type="button" id="btn-zip-start-quiz" class="w-full py-3.5 rounded-2xl bg-amber-500 text-white font-bold text-sm active:scale-[0.98] transition">Start ZIP Quiz</button>
+            </div>
+          `;
+        } else if (zipDrill.idx >= zipDrill.items.length) {
+          const pct = Math.round((zipDrill.correct / zipDrill.items.length) * 100);
+          bodyHtml = `
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-6 text-center space-y-3 shadow-sm">
+              <h3 class="text-2xl font-black text-slate-900 dark:text-white">ZIP Quiz Done!</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Scored <strong>${zipDrill.correct} / ${zipDrill.items.length}</strong> (${pct}%)</p>
+              <button type="button" id="btn-zip-start-quiz" class="w-full py-3 rounded-2xl bg-amber-500 text-white font-bold text-sm">Run Another Quiz</button>
+            </div>
+          `;
+        } else {
+          const q = zipDrill.items[zipDrill.idx];
+          const target = CODE_MAP[q.code];
+          bodyHtml = `
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+              <span>${zipDrill.idx + 1} / ${zipDrill.items.length}</span>
+              <span class="text-emerald-600">${zipDrill.correct} right</span>
+            </div>
+            <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-sm">
+              ${q.direction === 'code-to-loc'
+                ? `<div class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Which region or city?</div><div class="text-5xl font-black tracking-tight text-slate-900 dark:text-white">${escapeHtml(target.code)}</div>`
+                : `<div class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Pick the matching ZIP</div><div class="text-xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(target.title)}</div><div class="text-xs text-slate-500 mt-1">${escapeHtml(target.state)}</div>`}
+            </section>
+            <div class="grid ${q.direction === 'loc-to-code' ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+              ${q.options.map(optCode => {
+                const opt = CODE_MAP[optCode];
+                let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+                if (q.answered !== null) {
+                  if (optCode === q.code) cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200';
+                  else if (optCode === q.answered) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 animate-shake';
+                  else cls = 'bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 text-slate-400';
+                }
+                return `<button type="button" data-zip-opt="${optCode}" ${q.answered !== null ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border transition active:scale-[0.98] ${cls}">
+                  ${q.direction === 'code-to-loc'
+                    ? `<div class="text-sm font-bold">${escapeHtml(opt.title)}</div><div class="text-[11px] opacity-75">${escapeHtml(opt.state)}</div>`
+                    : `<div class="text-lg font-black">${escapeHtml(opt.code)}</div>`}
+                </button>`;
+              }).join('')}
+            </div>
+            ${q.answered !== null ? `
+              <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20 text-xs text-slate-700 dark:text-slate-200">
+                <strong>${escapeHtml(target.code)}</strong> — ${escapeHtml(target.tip)}
+              </div>
+              <button type="button" id="btn-zip-qnext" class="w-full py-3 rounded-2xl bg-amber-500 text-white font-bold text-sm">${zipDrill.idx < zipDrill.items.length - 1 ? 'Next' : 'See Score'}</button>
+            ` : ''}
+          `;
+        }
+      } else {
+        bodyHtml = `
+          <div class="space-y-2">
+            ${pool.map(item => `
+              <button type="button" data-open-code="${escapeHtml(item.code)}" class="w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-3 flex items-center justify-between gap-3 active:scale-[0.99] transition text-left">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-16 h-11 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center font-black text-sm shrink-0">${escapeHtml(item.code)}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.state)}</div>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0"></i>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <div class="space-y-3.5 animate-in">
+          <div class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-white shadow-md">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-100">US Postal Meta</div>
+            <h2 class="text-xl font-extrabold tracking-tight">US ZIP Codes</h2>
+            <p class="text-xs text-amber-100 mt-0.5">Zones climb East (0) → West (9). Learn the 10 zones &amp; major city prefixes.</p>
+          </div>
+          ${modeTabs}
+          ${filterChips}
+          ${bodyHtml}
+        </div>
+      `;
+
+      main.querySelectorAll('[data-zip-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          zipView = btn.dataset.zipView;
+          zipLearnFlipped = false;
+          render();
+        });
+      });
+      main.querySelectorAll('[data-zip-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          zipFilter = btn.dataset.zipFilter;
+          zipLearnIdx = 0;
+          zipLearnFlipped = false;
+          if (zipView === 'quiz') zipDrill.active = false;
+          render();
+        });
+      });
+
+      const zCard = document.getElementById('zip-card-inner');
+      if (zCard) {
+        zCard.addEventListener('click', (e) => {
+          if (e.target.closest('#btn-zip-star')) return;
+          zipLearnFlipped = !zipLearnFlipped;
+          zCard.classList.toggle('is-flipped', zipLearnFlipped);
+          if (zipLearnFlipped) playDTMF(pool[zipLearnIdx].code);
+        });
+      }
+      const zStar = document.getElementById('btn-zip-star');
+      if (zStar) {
+        zStar.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const p = getCodeProgress(pool[zipLearnIdx].code);
+          p.starred = !p.starred;
+          saveState();
+          showToast(p.starred ? `Starred ${pool[zipLearnIdx].code}` : `Unstarred ${pool[zipLearnIdx].code}`);
+          render();
+        });
+      }
+      const zPrev = document.getElementById('btn-zip-prev');
+      if (zPrev) zPrev.addEventListener('click', () => {
+        zipLearnFlipped = false;
+        zipLearnIdx = (zipLearnIdx - 1 + pool.length) % pool.length;
+        render();
+      });
+      const zNext = document.getElementById('btn-zip-next');
+      if (zNext) zNext.addEventListener('click', () => {
+        zipLearnFlipped = false;
+        if (zipLearnIdx < pool.length - 1) {
+          zipLearnIdx += 1;
+          render();
+        } else {
+          startZipQuiz();
+        }
+      });
+      const zStart = document.getElementById('btn-zip-start-quiz');
+      if (zStart) zStart.addEventListener('click', startZipQuiz);
+      main.querySelectorAll('[data-zip-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = zipDrill.items[zipDrill.idx];
+          if (zipDrill.locked || q.answered !== null) return;
+          zipDrill.locked = true;
+          q.answered = btn.dataset.zipOpt;
+          const ok = q.answered === q.code;
+          if (ok) zipDrill.correct += 1;
+          recordAnswer(q.code, ok);
+          playChime(ok);
+          render();
+          zipDrill.locked = false;
+        });
+      });
+      const zQNext = document.getElementById('btn-zip-qnext');
+      if (zQNext) zQNext.addEventListener('click', () => { zipDrill.idx += 1; render(); });
+      main.querySelectorAll('[data-open-code]').forEach(btn => {
+        btn.addEventListener('click', () => openCodeDetailModal(btn.dataset.openCode));
+      });
+    }
+
+    // --- GEOGUESSR TAB (INTERNATIONAL COUNTRY EXTENSIONS: LEARN + QUIZ + LIST) ---
+    function getGeoPool() {
+      return geoRegion === 'All' ? GEO_CODES_DATA : GEO_CODES_DATA.filter(c => c.region === geoRegion);
+    }
+
     function startGeoDrill() {
-      const pool = geoCountry === 'All' ? GEO_CODES_DATA : GEO_CODES_DATA.filter(c => c.country === geoCountry);
+      const pool = getGeoPool();
       const picks = shuffle(pool).slice(0, Math.min(8, pool.length));
       const items = picks.map(target => {
-        const sameCountry = GEO_CODES_DATA.filter(c => c.code !== target.code && c.country === target.country);
-        const distractorPool = sameCountry.length >= 3 ? sameCountry : GEO_CODES_DATA.filter(c => c.code !== target.code);
+        const sameReg = GEO_CODES_DATA.filter(c => c.code !== target.code && c.region === target.region);
+        const distractorPool = sameReg.length >= 3 ? sameReg : GEO_CODES_DATA.filter(c => c.code !== target.code);
         const opts = shuffle([target, ...shuffle(distractorPool).slice(0, 3)]).map(c => c.code);
         const direction = Math.random() > 0.4 ? 'code-to-loc' : 'loc-to-code';
         return { code: target.code, direction, options: opts, answered: null };
       });
       geoDrill = { active: true, items, idx: 0, correct: 0, locked: false };
+      geoView = 'quiz';
       render();
     }
 
     function renderGeo() {
       const main = document.getElementById('main-content');
-      if (geoDrill.active) {
-        if (geoDrill.idx >= geoDrill.items.length) {
-          const pct = Math.round((geoDrill.correct / geoDrill.items.length) * 100);
-          main.innerHTML = `
-            <div class="space-y-4 animate-in text-center pt-8">
-              <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                <i data-lucide="globe" class="w-8 h-8"></i>
+      const regions = ['All', 'Americas', 'Europe', 'Asia', 'Oceania', 'Africa'];
+      const pool = getGeoPool();
+      if (geoLearnIdx >= pool.length) geoLearnIdx = 0;
+
+      const guideText = geoRegion !== 'All'
+        ? GEO_REGION_GUIDES[geoRegion]
+        : 'Master 57 high-yield international calling extensions (+1, +55, +44, +81, +61, +33, +49, +27 & more) for GeoGuessr.';
+
+      const modeTabs = `
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80">
+          ${[['learn', 'Learn'], ['quiz', 'Quiz'], ['browse', 'List']].map(([id, label]) => `
+            <button type="button" data-geo-view="${id}" class="py-2 rounded-xl text-xs font-bold transition ${geoView === id ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-500 dark:text-slate-400'}">${label}</button>
+          `).join('')}
+        </div>
+      `;
+
+      const regionChips = `
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${regions.map(rg => `
+            <button type="button" data-geo-region="${rg}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${geoRegion === rg ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800'}">
+              ${rg}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      let bodyHtml = '';
+
+      if (geoView === 'learn') {
+        const item = pool[geoLearnIdx];
+        const pct = Math.round(((geoLearnIdx + 1) / pool.length) * 100);
+        bodyHtml = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 px-1">
+            <span>Card ${geoLearnIdx + 1} of ${pool.length}</span>
+            <span>Tap card to flip</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+
+          <div class="card-flip-perspective">
+            <div id="geo-card-inner" class="card-flip-inner ${geoLearnFlipped ? 'is-flipped' : ''} min-h-[300px] cursor-pointer">
+              <div class="card-face absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">${escapeHtml(item.region)}</span>
+                  <button type="button" id="btn-geo-card-tone" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center active:scale-95 transition">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="text-center my-4">
+                  <div class="text-7xl font-black tracking-tighter text-slate-900 dark:text-white leading-none">${escapeHtml(item.display)}</div>
+                  <p class="mt-4 text-xs font-medium text-slate-400">Tap to reveal country &amp; GeoGuessr clue</p>
+                </div>
+                <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Flip Card
+                </div>
               </div>
-              <h2 class="text-2xl font-black text-slate-900 dark:text-white">GeoGuessr Sprint Done!</h2>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Scope: <strong>${escapeHtml(geoCountry)}</strong> • Scored <strong class="text-slate-900 dark:text-white">${geoDrill.correct} / ${geoDrill.items.length}</strong> (${pct}%)</p>
-              <div class="space-y-2.5 pt-3">
-                <button type="button" id="btn-geo-again" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm">Play Again</button>
-                <button type="button" id="btn-geo-back" class="w-full py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm">Back to Cheat Sheets</button>
+              <div class="card-face card-back absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/40 shadow-md p-6 flex flex-col justify-between">
+                <div class="text-sm font-black text-emerald-600 dark:text-emerald-400">${escapeHtml(item.display)} • ${escapeHtml(item.region)}</div>
+                <div class="my-2">
+                  <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(item.country)}</h3>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(item.title)}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">GeoGuessr Tip</div>
+                  <p class="text-xs text-emerald-900 dark:text-emerald-100 font-medium leading-relaxed">${escapeHtml(item.tip)}</p>
+                </div>
               </div>
             </div>
-          `;
-          document.getElementById('btn-geo-again').addEventListener('click', startGeoDrill);
-          document.getElementById('btn-geo-back').addEventListener('click', () => { geoDrill.active = false; render(); });
-          return;
-        }
+          </div>
 
-        const q = geoDrill.items[geoDrill.idx];
-        const target = GEO_MAP[q.code];
-        const optsHtml = q.options.map(optCode => {
-          const opt = GEO_MAP[optCode];
-          let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
-          if (q.answered !== null) {
-            if (optCode === q.code) cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200';
-            else if (optCode === q.answered) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 animate-shake';
-            else cls = 'bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 text-slate-400';
-          }
-          return `
-            <button type="button" data-opt="${optCode}" ${q.answered !== null ? 'disabled' : ''} class="geo-opt-btn w-full text-left p-4 rounded-2xl border transition active:scale-[0.98] ${cls}">
-              ${q.direction === 'code-to-loc'
-                ? `<div class="text-sm font-bold">${escapeHtml(opt.title)}</div><div class="text-[11px] opacity-75">${escapeHtml(opt.country)} • ${escapeHtml(opt.region)}</div>`
-                : `<div class="text-xl font-black tracking-tight">${escapeHtml(opt.display)} <span class="text-xs font-semibold opacity-60">${escapeHtml(opt.dial)}</span></div>`}
-            </button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btn-geo-prev" class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm active:scale-95 transition">Prev</button>
+            <button type="button" id="btn-geo-next-card" class="flex-1 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">${geoLearnIdx < pool.length - 1 ? 'Next Card' : 'Quiz This Region'}</button>
+          </div>
+        `;
+      } else if (geoView === 'quiz') {
+        if (!geoDrill.active) {
+          bodyHtml = `
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-6 text-center space-y-3 shadow-sm">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="globe" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${geoRegion === 'All' ? 'World Extensions' : escapeHtml(geoRegion)} Quiz</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">8 rapid-fire questions mixing extension → country and country → extension.</p>
+              <button type="button" id="btn-start-geo-drill" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm active:scale-[0.98] transition">Start Quiz</button>
+            </div>
           `;
-        }).join('');
-
-        main.innerHTML = `
-          <div class="space-y-4 animate-in">
-            <div class="flex items-center justify-between">
-              <button type="button" id="btn-geo-exit" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> GeoGuessr
-              </button>
-              <div class="text-xs font-bold text-slate-600 dark:text-slate-300">${geoDrill.idx + 1} / ${geoDrill.items.length}</div>
-              <div class="text-xs font-bold text-emerald-600">${geoDrill.correct} right</div>
+        } else if (geoDrill.idx >= geoDrill.items.length) {
+          const pct = Math.round((geoDrill.correct / geoDrill.items.length) * 100);
+          bodyHtml = `
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-6 text-center space-y-3 shadow-sm">
+              <h3 class="text-2xl font-black text-slate-900 dark:text-white">GeoGuessr Sprint Done!</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Scope: <strong>${escapeHtml(geoRegion)}</strong> • Scored <strong>${geoDrill.correct} / ${geoDrill.items.length}</strong> (${pct}%)</p>
+              <button type="button" id="btn-start-geo-drill" class="w-full py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm">Play Again</button>
+            </div>
+          `;
+        } else {
+          const q = geoDrill.items[geoDrill.idx];
+          const target = GEO_MAP[q.code];
+          bodyHtml = `
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+              <span>${geoDrill.idx + 1} / ${geoDrill.items.length}</span>
+              <span class="text-emerald-600">${geoDrill.correct} right</span>
             </div>
             <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-sm">
               ${q.direction === 'code-to-loc'
-                ? `<div class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">${escapeHtml(target.country)} (${escapeHtml(target.dial)})</div><div class="text-6xl font-black tracking-tighter text-slate-900 dark:text-white">${escapeHtml(target.display)}</div>`
-                : `<div class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Pick the ${escapeHtml(target.country)} code</div><div class="text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(target.title)}</div><div class="text-xs text-slate-500 mt-1">${escapeHtml(target.region)}</div>`}
+                ? `<div class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Which country uses</div><div class="text-6xl font-black tracking-tighter text-slate-900 dark:text-white">${escapeHtml(target.display)}</div>`
+                : `<div class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Pick the calling extension</div><div class="text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(target.country)}</div><div class="text-xs text-slate-500 mt-1">${escapeHtml(target.region)}</div>`}
             </section>
-            <div class="grid ${q.direction === 'loc-to-code' ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">${optsHtml}</div>
+            <div class="grid ${q.direction === 'loc-to-code' ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+              ${q.options.map(optCode => {
+                const opt = GEO_MAP[optCode];
+                let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+                if (q.answered !== null) {
+                  if (optCode === q.code) cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200';
+                  else if (optCode === q.answered) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 animate-shake';
+                  else cls = 'bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 text-slate-400';
+                }
+                return `<button type="button" data-opt="${optCode}" ${q.answered !== null ? 'disabled' : ''} class="geo-opt-btn w-full text-left p-3.5 rounded-2xl border transition active:scale-[0.98] ${cls}">
+                  ${q.direction === 'code-to-loc'
+                    ? `<div class="text-sm font-bold">${escapeHtml(opt.country)}</div><div class="text-[11px] opacity-75">${escapeHtml(opt.region)}</div>`
+                    : `<div class="text-xl font-black tracking-tight">${escapeHtml(opt.display)}</div>`}
+                </button>`;
+              }).join('')}
+            </div>
             ${q.answered !== null ? `
-              <div class="p-3.5 rounded-2xl ${q.answered === q.code ? 'bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20'}">
-                <div class="text-xs font-bold ${q.answered === q.code ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} mb-1">
-                  ${q.answered === q.code ? 'Nailed it!' : `Answer: ${escapeHtml(target.display)} — ${escapeHtml(target.title)}`}
+              <div class="p-3 rounded-2xl ${q.answered === q.code ? 'bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20'}">
+                <div class="text-xs font-bold ${q.answered === q.code ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} mb-0.5">
+                  ${q.answered === q.code ? 'Nailed it!' : `${escapeHtml(target.display)} = ${escapeHtml(target.country)}`}
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(target.tip)}</p>
               </div>
-              <button type="button" id="btn-geo-next" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm">
-                ${geoDrill.idx < geoDrill.items.length - 1 ? 'Next' : 'See Score'}
-              </button>
+              <button type="button" id="btn-geo-next" class="w-full py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm">${geoDrill.idx < geoDrill.items.length - 1 ? 'Next' : 'See Score'}</button>
             ` : ''}
-          </div>
-        `;
-
-        document.getElementById('btn-geo-exit').addEventListener('click', () => { geoDrill.active = false; render(); });
-        document.querySelectorAll('.geo-opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (geoDrill.locked || q.answered !== null) return;
-            geoDrill.locked = true;
-            const picked = btn.dataset.opt;
-            q.answered = picked;
-            const ok = picked === q.code;
-            if (ok) geoDrill.correct += 1;
-            playChime(ok);
-            render();
-            geoDrill.locked = false;
-          });
-        });
-        const nextBtn = document.getElementById('btn-geo-next');
-        if (nextBtn) nextBtn.addEventListener('click', () => { geoDrill.idx += 1; render(); });
-        return;
-      }
-
-      const countries = ['All', 'Brazil', 'Australia', 'Japan', 'France', 'Germany', 'UK', 'Canada', 'South Africa'];
-      const filtered = geoCountry === 'All' ? GEO_CODES_DATA : GEO_CODES_DATA.filter(c => c.country === geoCountry);
-      const guideText = geoCountry !== 'All' ? GEO_COUNTRY_GUIDES[geoCountry] : 'Practice high-yield non-US area & DDD codes from Brazil, Australia, Japan, France, Germany, UK, Canada, and South Africa.';
-
-      main.innerHTML = `
-        <div class="space-y-4 animate-in">
-          <section class="rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 p-5 text-white shadow-lg">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-100">World Meta</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">${filtered.length} codes</span>
-            </div>
-            <h2 class="text-2xl font-extrabold tracking-tight mb-1">GeoGuessr Phone Codes</h2>
-            <p class="text-xs text-emerald-100 leading-relaxed mb-4">${escapeHtml(guideText)}</p>
-            <button type="button" id="btn-start-geo-drill" class="w-full py-3 rounded-2xl bg-white text-emerald-700 font-bold text-sm shadow flex items-center justify-center gap-2 active:scale-[0.98] transition">
-              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-              Start ${geoCountry === 'All' ? 'Mixed World' : geoCountry} Quiz
-            </button>
-          </section>
-
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            ${countries.map(ct => `
-              <button type="button" data-geo-country="${ct}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${geoCountry === ct ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800'}">
-                ${ct}
-              </button>
-            `).join('')}
-          </div>
-
+          `;
+        }
+      } else {
+        bodyHtml = `
           <div class="space-y-2">
-            ${filtered.map(item => `
+            ${pool.map(item => `
               <button type="button" data-geo-tone="${escapeHtml(item.display)}" class="w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 p-3 flex items-start justify-between gap-3 active:scale-[0.99] transition text-left">
                 <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-14 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black text-base shrink-0">
-                    ${escapeHtml(item.display)}
-                  </div>
+                  <div class="w-16 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black text-base shrink-0">${escapeHtml(item.display)}</div>
                   <div class="min-w-0">
-                    <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.country)} (${escapeHtml(item.dial)}) • ${escapeHtml(item.region)}</div>
+                    <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.country)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.region)}</div>
                     <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(item.tip)}</div>
                   </div>
                 </div>
@@ -1761,16 +2057,90 @@
               </button>
             `).join('')}
           </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <div class="space-y-3.5 animate-in">
+          <section class="rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 p-4 text-white shadow-md">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-100">World Meta</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold">${pool.length} extensions</span>
+            </div>
+            <h2 class="text-xl font-extrabold tracking-tight">Country Extensions</h2>
+            <p class="text-xs text-emerald-100 leading-relaxed mt-0.5">${escapeHtml(guideText)}</p>
+          </section>
+          ${modeTabs}
+          ${regionChips}
+          ${bodyHtml}
         </div>
       `;
 
-      document.getElementById('btn-start-geo-drill').addEventListener('click', startGeoDrill);
-      main.querySelectorAll('[data-geo-country]').forEach(btn => {
+      main.querySelectorAll('[data-geo-view]').forEach(btn => {
         btn.addEventListener('click', () => {
-          geoCountry = btn.dataset.geoCountry;
+          geoView = btn.dataset.geoView;
+          geoLearnFlipped = false;
           render();
         });
       });
+      main.querySelectorAll('[data-geo-region]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          geoRegion = btn.dataset.geoRegion;
+          geoLearnIdx = 0;
+          geoLearnFlipped = false;
+          if (geoView === 'quiz') geoDrill.active = false;
+          render();
+        });
+      });
+
+      const gCard = document.getElementById('geo-card-inner');
+      if (gCard) {
+        gCard.addEventListener('click', (e) => {
+          if (e.target.closest('#btn-geo-card-tone')) return;
+          geoLearnFlipped = !geoLearnFlipped;
+          gCard.classList.toggle('is-flipped', geoLearnFlipped);
+          if (geoLearnFlipped) playDTMF(pool[geoLearnIdx].display);
+        });
+      }
+      const gTone = document.getElementById('btn-geo-card-tone');
+      if (gTone) gTone.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playDTMF(pool[geoLearnIdx].display);
+      });
+      const gPrev = document.getElementById('btn-geo-prev');
+      if (gPrev) gPrev.addEventListener('click', () => {
+        geoLearnFlipped = false;
+        geoLearnIdx = (geoLearnIdx - 1 + pool.length) % pool.length;
+        render();
+      });
+      const gNextCard = document.getElementById('btn-geo-next-card');
+      if (gNextCard) gNextCard.addEventListener('click', () => {
+        geoLearnFlipped = false;
+        if (geoLearnIdx < pool.length - 1) {
+          geoLearnIdx += 1;
+          render();
+        } else {
+          startGeoDrill();
+        }
+      });
+
+      const gStart = document.getElementById('btn-start-geo-drill');
+      if (gStart) gStart.addEventListener('click', startGeoDrill);
+      main.querySelectorAll('.geo-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = geoDrill.items[geoDrill.idx];
+          if (geoDrill.locked || q.answered !== null) return;
+          geoDrill.locked = true;
+          q.answered = btn.dataset.opt;
+          const ok = q.answered === q.code;
+          if (ok) geoDrill.correct += 1;
+          playChime(ok);
+          render();
+          geoDrill.locked = false;
+        });
+      });
+      const gQNext = document.getElementById('btn-geo-next');
+      if (gQNext) gQNext.addEventListener('click', () => { geoDrill.idx += 1; render(); });
       main.querySelectorAll('[data-geo-tone]').forEach(btn => {
         btn.addEventListener('click', () => {
           playDTMF(btn.dataset.geoTone);
